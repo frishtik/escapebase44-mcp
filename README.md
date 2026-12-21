@@ -16,6 +16,8 @@ The original app stays on Base44 while you check the copy. Changes in one copy d
 
 Base44 doesn't export passwords. On a standard migration, Base44 verifies each existing user's password the first time they sign in. Keep the original app until those users have signed in once. With the HIPAA option, password users reset their password on the new app instead.
 
+In our [password test with a published Base44 app](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md), a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The same password still worked.
+
 ## Will my exported code run without Base44?
 
 The Base44 code export includes your frontend code, backend functions and table definitions. The ZIP leaves out your records, user accounts and secrets. A CSV export gives you the records in one table.

@@ -1,0 +1,32 @@
+# Can my users keep their passwords when I leave Base44?
+
+**Yes, on a standard EscapeBase44 migration.** The first time someone signs in to the new app, it checks their password with Base44. After that, the new app can verify it on its own.
+
+Keep the original app available until everyone who uses a password has signed in once on the new app.
+
+If you take the original app down earlier, someone who hasn't signed in yet can reset their password on the new app. With EscapeBase44's HIPAA option, existing password users reset once. That option skips the check with Base44.
+
+## We tested this with an ordinary user
+
+We build EscapeBase44. On December 21, 2026 we ran the following test on our own published Base44 notes app. The new backend ran locally. We used a fresh client for every sign-in.
+
+1. We registered a member, verified the email and saved a note on Base44. The account had the regular user role.
+2. We moved the database and signed in to the copy with the same email and password. The account ID and role matched. The note had the same ID, text and author.
+3. We wrote a second note on the copy. The member saw two notes there. A fresh sign-in to Base44 still showed just one.
+4. We removed the test note and the test membership from the original app. Then we turned off the copy's connection to Base44 for password checks and restarted the backend.
+5. The same password still worked. Both notes came back unchanged under the same account.
+
+Removing the member from Base44 didn't revoke access on the copy. If someone leaves your team after the move, remove them on the new app.
+
+## Can an old record still open its attachment?
+
+We tested two more apps of ours.
+
+- **A record with a photo.** We reset the administrator's password on the copy. The administrator signed in and opened the original record. The photo loaded from a new address and every byte matched the old one. A second record saved on the copy survived a restart. Base44 still held one record. We deliberately included files whose names the app builds at runtime. The folder for those files still pointed to Base44. If your app constructs file links, check those separately.
+- **A file manager.** We compared four public uploads before and after the move, **11,295,585 bytes** in total. All four matched byte for byte. We registered a member on the copy, attached one of those files to a new record and opened it. Then we uploaded a new text file. We restarted the backend, signed in again and opened both. We also tried signing in on the original, unpublished Base44 file manager. It accepted registration but refused sign-in. Only the published notes app above tested keeping a password.
+
+## What this covers
+
+These are our own tests with synthetic data. We used the Base44 JavaScript SDK 0.8.70 for the member and upload tests, the EscapeBase44 migration and backend code, a local MongoDB database and a local S3 emulator. We checked the backend through the app's API. The password reset email went to a test outbox. These checks cover email and password sign-in and public files. We didn't test cloud deployment, social sign-in or private files.
+
+[Read the test results](./results.json) · [Base44's documentation on app authentication](https://docs.base44.com/developers/references/sdk/docs/interfaces/auth)

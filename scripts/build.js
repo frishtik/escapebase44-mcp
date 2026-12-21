@@ -9,7 +9,12 @@ const md = [
   '# EscapeBase44 pricing and Base44 migration',
   '',
   ...about.lines.map((l) => `${l}\n`),
-  ...rest.flatMap((s) => [`## ${s.title}`, '', ...s.lines.map((l) => (/^\d\./.test(l) ? l : `${l}\n`)), '']),
+  ...rest.flatMap((s) => [
+    `## ${s.title}`, '',
+    ...s.lines.map((l) => (/^\d\./.test(l) ? l : `${l}\n`)),
+    ...(s.tool === 'what_escapebase44_moves' ? ['In our [password test with a published Base44 app](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md), a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The same password still worked.'] : []),
+    '',
+  ]),
   '## Compare a migration quote with your monthly bill',
   '',
   'Use whole cents in the same currency. Enter the part of your current monthly bill that stops and the new monthly costs, including hosting and any paid services. If the bill stays the same, enter zero for expenses that stop.',

@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-21",
+  "tested_by": "EscapeBase44",
+  "environment": {
+    "data": "synthetic",
+    "source": "Base44 test apps",
+    "destination": "local backend and MongoDB 7.0.50",
+    "file_storage": "local S3 emulator",
+    "reset_email": "local test outbox",
+    "member_client": "Base44 JavaScript SDK 0.8.70"
+  },
+  "notes_app": {
+    "member_on_base44": {
+      "at": "2026-12-21T20:32:20.719Z",
+      "role": "user",
+      "member_notes": 1
+    },
+    "first_copy_sign_in": {
+      "at": "2026-12-21T20:32:36.415Z",
+      "password_check_with_base44_enabled": true
+    },
+    "note_added_on_copy": {
+      "at": "2026-12-21T20:32:37.688Z",
+      "role": "user",
+      "same_user": true,
+      "same_author": true,
+      "body_matches": true,
+      "new_id": true,
+      "member_notes": 2,
+      "old_note_id_matches": true
+    },
+    "back_on_base44": {
+      "at": "2026-12-21T20:32:39.086Z",
+      "authenticated": true,
+      "role": "user",
+      "member_notes": 1
+    },
+    "test_membership_removed_on_base44": {
+      "at": "2026-12-21T20:32:44.405Z",
+      "removed": true
+    },
+    "base44_after_cleanup": {
+      "at": "2026-12-21T20:32:46.706Z",
+      "users": 1,
+      "notes": 0
+    },
+    "copy_restarted": {
+      "at": "2026-12-21T20:32:48.244Z",
+      "password_check_with_base44_enabled": false
+    },
+    "copy_repeat_sign_in": {
+      "at": "2026-12-21T20:32:48.509Z",
+      "fresh_login": true,
+      "same_user": true,
+      "role": "user",
+      "both_records_match": true,
+      "member_notes": 2
+    }
+  },
+  "photo_app": {
+    "photo": {
+      "at": "2026-12-21T20:10:06.434Z",
+      "bytes": 70,
+      "same_bytes": true,
+      "url_changed": true
+    },
+    "separate_folder_still_referenced_base44": true,
+    "reset": {
+      "at": "2026-12-21T20:10:09.967Z",
+      "notifications": 1,
+      "sent_email": false
+    },
+    "reads": [
+      {
+        "at": "2026-12-21T20:10:10.150Z",
+        "boot": 1,
+        "role": "administrator",
+        "user_id_matches": true,
+        "record_id_matches": true,
+        "creator_matches": true,
+        "same_photo": true,
+        "record_count": 1
+      },
+      {
+        "at": "2026-12-21T20:10:12.197Z",
+        "boot": 2,
+        "role": "administrator",
+        "user_id_matches": true,
+        "record_id_matches": true,
+        "creator_matches": true,
+        "same_photo": true,
+        "record_count": 2
+      }
+    ],
+    "record_counts": {
+      "at": "2026-12-21T20:10:14.599Z",
+      "base44": 1,
+      "copy": 2
+    }
+  },
+  "file_manager": {
+    "bytes_before": {
+      "at": "2026-12-21T20:23:10.113Z",
+      "bytes": 11295585
+    },
+    "copied": {
+      "at": "2026-12-21T20:23:18.374Z",
+      "objects": 4,
+      "matched": 4
+    },
+    "member_registered_on_copy": {
+      "at": "2026-12-21T20:23:22.182Z",
+      "registered": true
+    },
+    "member_upload": {
+      "at": "2026-12-21T20:23:22.925Z",
+      "role": "user",
+      "verified_bytes": true,
+      "old_file_bytes": 518403,
+      "new_file_bytes": 32
+    },
+    "after_restart": {
+      "at": "2026-12-21T20:23:24.937Z",
+      "same_user": true,
+      "verified_both_files": true,
+      "member_files": 2,
+      "signed_in": true
+    }
+  }
+}
