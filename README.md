@@ -50,6 +50,12 @@ For EU hosting, choose an available EU region for the app, database and files. C
 
 EscapeBase44 includes a mobile wrapper and tools to build for the Apple App Store and Google Play. You use your own developer accounts. Each store reviews submissions.
 
+## Where does a Base44 clinic app send an intake PDF?
+
+Our app sent the patient form to Knack. When we replayed the upload locally, the PDF went to the simulated Base44 file service. Knack received just a reference.
+
+See [the clinic app test and fillable HIPAA worksheet](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md), including what reached the inbox under each EscapeBase44 mail setting.
+
 ## How do I move a Base44 app?
 
 1. Sign in with Base44 at escapebase44.com and choose the app.

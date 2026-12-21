@@ -1,0 +1,496 @@
+{
+  "date": "2026-12-22",
+  "browserReplay": {
+    "fixture": "Archived Base44 clinic demo, October 2026",
+    "sdk": "0.8.52",
+    "test": "Generated screens and function bodies. HTTP receiver on loopback. Simulated data, Knack, sign-in, preview, mail and model. No requests delivered to third parties.",
+    "browserClock": "2026-12-22T12:00:00Z",
+    "syntheticPdf": {
+      "size": 1565,
+      "sha256": "1e5b0fcffbcac0c1994f68ceeccecbbf7528017d4fc71f73ef0f7bb31d9367c8"
+    },
+    "runs": [
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "history": "all dates in future",
+        "totalNotes": 2,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 2,
+        "firstIncluded": "2032-01-02",
+        "lastIncluded": "2032-01-01",
+        "oldestAvailable": "2032-01-01",
+        "oldestIncluded": true,
+        "reminderDate": "2032-01-01",
+        "earliestFutureDate": "2032-01-01",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "history": "one or two upcoming visits",
+        "totalNotes": 100,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 100,
+        "firstIncluded": "2026-12-23",
+        "lastIncluded": "2025-01-29",
+        "oldestAvailable": "2025-01-29",
+        "oldestIncluded": true,
+        "reminderDate": "2026-12-23",
+        "earliestFutureDate": "2026-12-23",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "history": "one or two upcoming visits",
+        "totalNotes": 101,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 100,
+        "firstIncluded": "2026-12-30",
+        "lastIncluded": "2025-02-05",
+        "oldestAvailable": "2025-01-29",
+        "oldestIncluded": false,
+        "reminderDate": "2026-12-23",
+        "earliestFutureDate": "2026-12-23",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "chromium",
+        "version": "161.0.8219.4",
+        "history": "all dates in future",
+        "totalNotes": 101,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 100,
+        "firstIncluded": "2032-04-10",
+        "lastIncluded": "2032-01-02",
+        "oldestAvailable": "2032-01-01",
+        "oldestIncluded": false,
+        "reminderDate": "2032-01-02",
+        "earliestFutureDate": "2032-01-01",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "history": "all dates in future",
+        "totalNotes": 2,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 2,
+        "firstIncluded": "2032-01-02",
+        "lastIncluded": "2032-01-01",
+        "oldestAvailable": "2032-01-01",
+        "oldestIncluded": true,
+        "reminderDate": "2032-01-01",
+        "earliestFutureDate": "2032-01-01",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "history": "one or two upcoming visits",
+        "totalNotes": 100,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 100,
+        "firstIncluded": "2026-12-23",
+        "lastIncluded": "2025-01-29",
+        "oldestAvailable": "2025-01-29",
+        "oldestIncluded": true,
+        "reminderDate": "2026-12-23",
+        "earliestFutureDate": "2026-12-23",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "history": "one or two upcoming visits",
+        "totalNotes": 101,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 100,
+        "firstIncluded": "2026-12-30",
+        "lastIncluded": "2025-02-05",
+        "oldestAvailable": "2025-01-29",
+        "oldestIncluded": false,
+        "reminderDate": "2026-12-23",
+        "earliestFutureDate": "2026-12-23",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "firefox",
+        "version": "162.0.1",
+        "history": "all dates in future",
+        "totalNotes": 101,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 100,
+        "firstIncluded": "2032-04-10",
+        "lastIncluded": "2032-01-02",
+        "oldestAvailable": "2032-01-01",
+        "oldestIncluded": false,
+        "reminderDate": "2032-01-02",
+        "earliestFutureDate": "2032-01-01",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "history": "all dates in future",
+        "totalNotes": 2,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 2,
+        "firstIncluded": "2032-01-02",
+        "lastIncluded": "2032-01-01",
+        "oldestAvailable": "2032-01-01",
+        "oldestIncluded": true,
+        "reminderDate": "2032-01-01",
+        "earliestFutureDate": "2032-01-01",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "history": "one or two upcoming visits",
+        "totalNotes": 100,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 100,
+        "firstIncluded": "2026-12-23",
+        "lastIncluded": "2025-01-29",
+        "oldestAvailable": "2025-01-29",
+        "oldestIncluded": true,
+        "reminderDate": "2026-12-23",
+        "earliestFutureDate": "2026-12-23",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "history": "one or two upcoming visits",
+        "totalNotes": 101,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 100,
+        "firstIncluded": "2026-12-30",
+        "lastIncluded": "2025-02-05",
+        "oldestAvailable": "2025-01-29",
+        "oldestIncluded": false,
+        "reminderDate": "2026-12-23",
+        "earliestFutureDate": "2026-12-23",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      },
+      {
+        "engine": "webkit",
+        "version": "27.2",
+        "history": "all dates in future",
+        "totalNotes": 101,
+        "requestOrder": [
+          "Knack record",
+          "Base44 private file",
+          "Knack file reference",
+          "Base44 preview request",
+          "Base44 reminder function",
+          "Base44 summary function"
+        ],
+        "nonPdfRejected": true,
+        "pdfBytesEqual": true,
+        "recordUpdatedWithReferenceOnly": true,
+        "previewAskedForReference": true,
+        "requestedNotePages": [
+          {
+            "page": 1,
+            "size": 100
+          }
+        ],
+        "summaryNoteCount": 100,
+        "firstIncluded": "2032-04-10",
+        "lastIncluded": "2032-01-02",
+        "oldestAvailable": "2032-01-01",
+        "oldestIncluded": false,
+        "reminderDate": "2032-01-02",
+        "earliestFutureDate": "2032-01-01",
+        "orderInPrompt": "newest first",
+        "orderInInstructions": "chronological",
+        "functionTestDoubles": [
+          "SendEmail",
+          "InvokeLLM"
+        ]
+      }
+    ]
+  },
+  "delivery": {
+    "software": "EscapeBase44 delivery and storage components",
+    "scope": "Local MongoDB, a test outbox and a simulated S3 service. No cloud deployment.",
+    "sameReminderInBothCases": true,
+    "directOutbox": {
+      "name": true,
+      "date": true,
+      "originalSubject": true
+    },
+    "noticeOutbox": {
+      "name": false,
+      "date": false,
+      "originalSubject": false,
+      "recipientAddress": true,
+      "appName": true,
+      "messageLink": true
+    },
+    "savedOnApp": {
+      "bodyUnchanged": true,
+      "subjectUnchanged": true
+    },
+    "landingPage": {
+      "reminderVisible": false,
+      "buttonPresent": true
+    },
+    "afterOpenMessage": {
+      "name": true,
+      "date": true,
+      "originalSubject": true
+    },
+    "pdf": {
+      "bytes": 1565,
+      "sha256": "1e5b0fcffbcac0c1994f68ceeccecbbf7528017d4fc71f73ef0f7bb31d9367c8",
+      "privatePath": true,
+      "servedIdentical": true
+    }
+  }
+}

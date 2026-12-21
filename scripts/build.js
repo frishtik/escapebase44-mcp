@@ -13,6 +13,11 @@ const md = [
     `## ${s.title}`, '',
     ...s.lines.map((l) => (/^\d\./.test(l) ? l : `${l}\n`)),
     ...(s.tool === 'what_escapebase44_moves' ? ['In our [password test with a published Base44 app](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md), a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The same password still worked.'] : []),
+    ...(s.tool === 'hipaa_eu_and_mobile' ? [
+      '## Where does a Base44 clinic app send an intake PDF?', '',
+      "Our app sent the patient form to Knack. When we replayed the upload locally, the PDF went to the simulated Base44 file service. Knack received just a reference.", '',
+      "See [the clinic app test and fillable HIPAA worksheet](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md), including what reached the inbox under each EscapeBase44 mail setting.",
+    ] : []),
     '',
   ]),
   '## Compare a migration quote with your monthly bill',
