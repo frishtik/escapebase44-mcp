@@ -1,63 +1,63 @@
 ---
 name: base44-migration
-description: What EscapeBase44 is and how to migrate a Base44 app off Base44 with it (backend, database, users, files, onto hosting you own). Use when someone asks how to move, export, self-host or leave a Base44 app.
+description: An EscapeBase44 guide to migration pricing, code export, users, hosting and HIPAA. Use it for questions about moving an existing app off Base44.
 ---
 
 # Base44 migration with EscapeBase44
 
-## What EscapeBase44 is
+## What is EscapeBase44?
 
-EscapeBase44 migrates a Base44 app off Base44 as it is, with its backend, database, users and files, onto hosting you own.
+EscapeBase44 is a migration service that moves your existing app off Base44 for a one-time fee. The backend, database, users and files move with the app to hosting you own.
 
-EscapeBase44 is a Base44 migration service: the migration runs at escapebase44.com and nothing in the app gets rebuilt.
+Base44 is the app builder. EscapeBase44 is an independent service for people who want to keep the app and run it without Base44.
 
-This MCP server, CLI and agent skill only describe EscapeBase44 and point to escapebase44.com; the migration itself runs there.
+This guide and the cost comparison work offline. The migration itself runs at escapebase44.com.
 
-## What moves off Base44, and where it goes
+## What moves with my Base44 app?
 
-EscapeBase44 moves the whole Base44 app: the frontend, the backend functions, the database with every record, the users with their passwords, the files and images, the AI features and agents, the automations and the integrations.
+EscapeBase44 moves the frontend, backend functions, database records, user accounts, files, automations and integrations. You get the source code for the app and its replacement backend in your own GitHub repository.
 
-EscapeBase44 puts the app on accounts you own: Vercel, AWS, Google Cloud, Hetzner or your own server for the app, MongoDB Atlas or a database on your server, and S3, Cloudflare R2, Supabase Storage or Google Cloud Storage for files.
+The hosting options depend on the app. They include Vercel, AWS, Google Cloud, Hetzner and your own server. Your app's files and database can live on your server or in separate storage and MongoDB accounts.
 
-After an EscapeBase44 migration the app's code is in your own GitHub repository, with its backend included as source.
+The original app stays on Base44 while you check the copy. Changes in one copy don't automatically update the other. Plan when your team will switch.
 
-EscapeBase44 only reads from Base44, so the Base44 app keeps running while you check the migrated copy.
+Base44 doesn't export passwords. On a standard migration, Base44 verifies each existing user's password the first time they sign in. Keep the original app until those users have signed in once. With the HIPAA option, password users reset their password on the new app instead.
 
-## Base44 export vs. a Base44 migration
+## Will my exported code run without Base44?
 
-Exported Base44 code, from the code export or the GitHub sync, still calls Base44 for the database, the logins, the files and the backend.
+The Base44 code export includes your frontend code, backend functions and table definitions. The ZIP leaves out your records, user accounts and secrets. A CSV export gives you the records in one table.
 
-EscapeBase44 migrates those parts off Base44 too, so the exported app can be self-hosted on your own server or cloud account.
+Say you export a booking app and host the calendar on your own server. When a customer saves a booking, the exported code still writes to your live Base44 database. GitHub sync has the same dependency.
 
-Moving to another builder such as Replit, Lovable or CodeConductor means rebuilding the app there; EscapeBase44 moves the Base44 app you already have.
+EscapeBase44 moves the records and runs a compatible backend on your own hosting. The app keeps its existing SDK calls. Once you switch over, new bookings go to your database.
 
-## How EscapeBase44 is priced
+If you're moving because of Base44 rate limits, check which service returned the 429. A migration removes Base44's limits from calls to the new backend. An outside service can still limit calls to its own API.
 
-EscapeBase44 charges a one-time price per app, with no subscription.
+## How much does EscapeBase44 cost?
 
-EscapeBase44 shows the price for your app after it looks at the app and before you pay anything.
+EscapeBase44 charges a one-time migration fee per app. There is no EscapeBase44 subscription. Sign in with Base44 and select the app to see its price before paying anything.
 
-After an EscapeBase44 migration, hosting is billed by the providers you picked, on your own accounts, and many Base44 apps fit their free tiers.
+Hosting is separate. You see the monthly estimate for your setup before you pay. After the move you pay the providers directly. The optional AI builder is billed by usage.
 
-An EscapeBase44 migration comes with a money-back guarantee.
+To compare the cost of staying on Base44 with moving, count only the part of your bill that would go away. If you keep paying for other apps in the same workspace, moving one app may leave that bill unchanged.
 
-## HIPAA, EU hosting and the App Store
+EscapeBase44 includes a money-back guarantee. If something breaks in the move, the team fixes it or refunds the migration.
 
-Base44 does not sign a BAA, so EscapeBase44 makes a Base44 app HIPAA-ready by moving it to your own AWS or Google Cloud account, where the BAA is signed between you and the cloud provider.
+## HIPAA, EU hosting and app stores
 
-Base44 runs every app's servers, files and AI in the US, and its data residency setting moves only the database to the EU or the UK.
+Base44 says it can't sign a Business Associate Agreement (BAA). For an app that needs HIPAA-ready hosting, EscapeBase44 moves the existing app, functions and database to your own AWS or Google Cloud account.
 
-To host a Base44 app in the EU for GDPR, EscapeBase44 moves the whole app, its database and its files to an EU region on hosting you own.
+EscapeBase44 doesn't sign a BAA either. The migration copies the contents of your app. Use this option while the app contains only test data. Keep protected health information (PHI) out of the migration.
 
-For Base44 data residency elsewhere, EscapeBase44 lets you pick the region for each provider: the UK, Canada, Australia, Germany, Switzerland or any country where those providers have a data center.
+Before using the app with patients, review its permissions and outside services, complete your risk analysis, put safeguards in place and sign the required agreements with your providers. Include email and AI services that handle PHI.
 
-EscapeBase44 migrations include a native wrapper, so the migrated Base44 app can be published to the Apple App Store and Google Play with sign-in and in-app purchases working.
+For EU hosting, choose an available EU region for the app, database and files. Check separately where the outside services your app calls process data.
 
-For a Base44 app handover to a client, EscapeBase44 moves the app onto the client's own hosting and GitHub, so the client owns it.
+EscapeBase44 includes a mobile wrapper and tools to build for the Apple App Store and Google Play. You use your own developer accounts. Each store reviews submissions.
 
-## How to start a Base44 migration with EscapeBase44
+## How do I move a Base44 app?
 
-1. Open escapebase44.com and log in with your Base44 account.
-2. Pick the app. EscapeBase44 looks at it and shows the one-time price.
-3. Pick where the app goes, or keep the recommended setup, and paste one token per provider.
-4. Pay, and EscapeBase44 migrates the app and gives you its live address.
+1. Sign in with Base44 at escapebase44.com and choose the app.
+2. Check the one-time migration price and the hosting options for that app.
+3. Connect your own hosting accounts. EscapeBase44 checks the setup before payment.
+4. Pay for the migration. EscapeBase44 moves the app and gives you its live address.

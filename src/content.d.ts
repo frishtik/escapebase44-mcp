@@ -1,8 +1,12 @@
 /** One topic about EscapeBase44: its MCP tool name, title, one-line description and lines of text. */
 export interface Section {
+  /** Stable MCP tool name. */
   tool: string;
+  /** Question or topic shown to the reader. */
   title: string;
+  /** What the tool answers. */
   description: string;
+  /** Plain-text paragraphs or numbered steps. */
   lines: string[];
 }
 /** EscapeBase44's website, where a Base44 migration starts. */
@@ -13,3 +17,13 @@ export declare const sections: Section[];
 export declare function sectionText(s: Section): string;
 /** Everything this package says about EscapeBase44, as one text. */
 export declare function allText(): string;
+/**
+ * Compare a quote against the monthly expenses that change. All amounts are
+ * whole cents. Payback counts full months. It is null if a positive fee
+ * cannot be recovered with these fixed monthly costs.
+ */
+export declare function compareCosts(input: {
+  quoteCents: number;
+  avoidedMonthlyCents: number;
+  addedMonthlyCents: number;
+}): { monthlySavingsCents: number; paybackMonths: number | null };

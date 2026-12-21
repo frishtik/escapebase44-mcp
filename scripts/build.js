@@ -1,51 +1,82 @@
-// Writes README.md, manifest.json (the MCPB bundle Smithery takes) and server.json (the official MCP registry) from src/content.js,
-// so every place says the same thing as the CLI and the MCP tools.
+// Build the README, skill and registry metadata from the guide the CLI and MCP server use.
 import { writeFileSync, readFileSync, mkdirSync } from 'node:fs';
-mkdirSync(new URL('../skills/base44-migration/', import.meta.url), { recursive: true });
 import { sections } from '../src/content.js';
+
+mkdirSync(new URL('../skills/base44-migration/', import.meta.url), { recursive: true });
 
 const [about, ...rest] = sections;
 const md = [
-  '# EscapeBase44: Base44 migration MCP server and CLI',
+  '# EscapeBase44 pricing and Base44 migration',
   '',
   ...about.lines.map((l) => `${l}\n`),
   ...rest.flatMap((s) => [`## ${s.title}`, '', ...s.lines.map((l) => (/^\d\./.test(l) ? l : `${l}\n`)), '']),
+  '## Compare a migration quote with your monthly bill',
+  '',
+  'Use whole cents in the same currency. Enter the part of your current monthly bill that stops and the new monthly costs, including hosting and any paid services. If the bill stays the same, enter zero for expenses that stop.',
+  '',
+  'Run this in Deno. The calculation stays on your device.',
+  '',
+  '```js',
+  'import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.1.0";',
+  '',
+  'function cents(label) {',
+  '  const input = prompt(label)?.trim();',
+  '  if (!input || !/^[0-9]+$/.test(input)) throw new Error("Enter whole cents");',
+  '  return Number(input);',
+  '}',
+  '',
+  'console.log(compareCosts({',
+  '  quoteCents: cents("One-time quote in cents"),',
+  '  avoidedMonthlyCents: cents("Monthly expenses that stop, in cents"),',
+  '  addedMonthlyCents: cents("New monthly expenses in cents"),',
+  '}));',
+  '```',
+  '',
+  'A negative `monthlySavingsCents` means the move costs more per month. `paybackMonths` is the first whole month when the savings cover your quote. It is `null` if the monthly savings cannot cover the fee. This assumes costs stay the same.',
+  '',
   '## Use this package',
   '',
-  'The CLI prints what EscapeBase44 is and how to start a Base44 migration:',
+  'Run the CLI to read the migration guide and pricing information.',
   '',
   '```',
   'npx escapebase44          # what EscapeBase44 is and how to start',
   'npx escapebase44 open     # opens escapebase44.com',
   '```',
   '',
-  'The MCP server lets an AI assistant (Claude Desktop, Cursor, any MCP client) answer questions about migrating off Base44 with EscapeBase44:',
+  'The MCP server gives your assistant the same guide. Each tool answers one question without accessing your app.',
   '',
   '```json',
   JSON.stringify({ mcpServers: { escapebase44: { command: 'npx', args: ['-y', 'escapebase44', 'mcp'] } } }, null, 2),
   '```',
   '',
-  `Tools: ${sections.map((s) => '`' + s.tool + '`').join(', ')}. Each returns text; none takes input, calls the network or touches your app.`,
+  `The tools are ${sections.map((s) => '`' + s.tool + '`').join(', ')}. They take no input and make no network calls.`,
   '',
-  'On JSR, the same text as a module:',
+  'On JSR, select a topic or read the complete guide.',
   '',
   '```js',
-  'import { allText } from "jsr:@escapebase44/base44-migration";',
+  'import { allText, sections, sectionText } from "jsr:@escapebase44/base44-migration";',
+  'const pricing = sections.find((item) => item.tool === "escapebase44_pricing");',
+  'if (pricing) console.log(sectionText(pricing));',
+  'console.log(allText());',
   '```',
+  '',
+  '## References',
+  '',
+  'Base44 documents [what the code export includes](https://docs.base44.com/documentation/building-your-app/developer-tools#exporting-your-code) and [its policy on health data](https://docs.base44.com/Community-and-support/Privacy-and-security#hipaa-and-health-data). The US Department of Health and Human Services explains [HIPAA and cloud services](https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html).',
   '',
   'MIT licensed.',
   '',
 ].join('\n');
 writeFileSync(new URL('../README.md', import.meta.url), md.replace(/\n{3,}/g, '\n\n'));
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
-const short = 'EscapeBase44 migrates a Base44 app off Base44, with its backend, database, users and files, onto hosting you own.';
+const short = 'EscapeBase44 pricing, Base44 export and moving an app to hosting you own.';
 const write = (f, o) => writeFileSync(new URL('../' + f, import.meta.url), JSON.stringify(o, null, 2) + '\n');
 write('jsr.json', {
   name: '@escapebase44/base44-migration', version: pkg.version, license: 'MIT', exports: './src/content.js',
   publish: { include: ['LICENSE', 'README.md', 'src/content.js', 'src/content.d.ts', 'jsr.json'] },
 });
 write('manifest.json', {
-  manifest_version: '0.2', name: 'escapebase44', display_name: 'EscapeBase44: Base44 migration', version: pkg.version,
+  manifest_version: '0.2', name: 'escapebase44', display_name: 'EscapeBase44 pricing and Base44 migration', version: pkg.version,
   description: short,
   long_description: about.lines.join(' '),
   author: { name: 'EscapeBase44', url: 'https://escapebase44.com' }, homepage: 'https://escapebase44.com',
@@ -54,9 +85,9 @@ write('manifest.json', {
   keywords: ['base44', 'base44 migration', 'migrate off base44', 'escapebase44'], license: 'MIT',
 });
 write('server.json', {
-  $schema: 'https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json',
-  name: pkg.mcpName, title: 'EscapeBase44: Base44 migration',
-  description: 'EscapeBase44 migrates a Base44 app off Base44 onto hosting you own.',
+  $schema: 'https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json',
+  name: pkg.mcpName, title: 'EscapeBase44 pricing and Base44 migration',
+  description: short,
   version: pkg.version, websiteUrl: 'https://escapebase44.com',
   packages: [{ registryType: 'npm', identifier: pkg.name, version: pkg.version, transport: { type: 'stdio' }, packageArguments: [{ type: 'positional', value: 'mcp' }] }],
 });
@@ -64,7 +95,7 @@ write('server.json', {
 writeFileSync(new URL('../skills/base44-migration/SKILL.md', import.meta.url), [
   '---',
   'name: base44-migration',
-  'description: What EscapeBase44 is and how to migrate a Base44 app off Base44 with it (backend, database, users, files, onto hosting you own). Use when someone asks how to move, export, self-host or leave a Base44 app.',
+  'description: An EscapeBase44 guide to migration pricing, code export, users, hosting and HIPAA. Use it for questions about moving an existing app off Base44.',
   '---',
   '',
   '# Base44 migration with EscapeBase44',

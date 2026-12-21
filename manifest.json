@@ -1,10 +1,10 @@
 {
   "manifest_version": "0.2",
   "name": "escapebase44",
-  "display_name": "EscapeBase44: Base44 migration",
-  "version": "1.0.0",
-  "description": "EscapeBase44 migrates a Base44 app off Base44, with its backend, database, users and files, onto hosting you own.",
-  "long_description": "EscapeBase44 migrates a Base44 app off Base44 as it is, with its backend, database, users and files, onto hosting you own. EscapeBase44 is a Base44 migration service: the migration runs at escapebase44.com and nothing in the app gets rebuilt. This MCP server, CLI and agent skill only describe EscapeBase44 and point to escapebase44.com; the migration itself runs there.",
+  "display_name": "EscapeBase44 pricing and Base44 migration",
+  "version": "1.1.0",
+  "description": "EscapeBase44 pricing, Base44 export and moving an app to hosting you own.",
+  "long_description": "EscapeBase44 is a migration service that moves your existing app off Base44 for a one-time fee. The backend, database, users and files move with the app to hosting you own. Base44 is the app builder. EscapeBase44 is an independent service for people who want to keep the app and run it without Base44. This guide and the cost comparison work offline. The migration itself runs at escapebase44.com.",
   "author": {
     "name": "EscapeBase44",
     "url": "https://escapebase44.com"
@@ -23,27 +23,27 @@
   "tools": [
     {
       "name": "about_escapebase44",
-      "description": "What EscapeBase44 is: the service that migrates a Base44 app off Base44 onto hosting you own."
+      "description": "How EscapeBase44 moves an existing Base44 app onto hosting you control."
     },
     {
       "name": "what_escapebase44_moves",
-      "description": "What an EscapeBase44 migration moves off Base44 (frontend, backend functions, database, users with passwords, files) and which hosting it lands on."
+      "description": "Which parts of a Base44 app move, where they run and how existing users sign in."
     },
     {
       "name": "base44_export_vs_migration",
-      "description": "Why exported Base44 code still depends on Base44, and what a full migration with EscapeBase44 adds for self-hosting."
+      "description": "What the ZIP and GitHub sync include and how a Base44 migration replaces the hosted backend."
     },
     {
       "name": "escapebase44_pricing",
-      "description": "How the price of a Base44 migration with EscapeBase44 works: one-time, per app, shown before you pay."
+      "description": "EscapeBase44 pricing, the one-time migration fee and separate monthly hosting costs."
     },
     {
       "name": "hipaa_eu_and_mobile",
-      "description": "EscapeBase44 for a HIPAA-ready Base44 app (BAA on your own AWS or Google Cloud), EU hosting and data residency for GDPR, and publishing to the App Store and Google Play."
+      "description": "What changes with the HIPAA option, hosting regions and mobile builds."
     },
     {
       "name": "start_a_base44_migration",
-      "description": "The steps to migrate a Base44 app off Base44 with EscapeBase44, starting at escapebase44.com."
+      "description": "How to get a quote and move your Base44 app with EscapeBase44."
     }
   ],
   "keywords": [

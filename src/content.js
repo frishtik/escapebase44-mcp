@@ -1,9 +1,9 @@
 // @ts-self-types="./content.d.ts"
 /**
- * EscapeBase44 migrates a Base44 app off Base44 as it is, with its backend, database, users and files, onto hosting you own.
+ * EscapeBase44 pricing, what a migration moves and what still runs on Base44 after a ZIP export.
  *
- * This module holds what EscapeBase44 is, what a Base44 migration moves, how the price works and how to start one,
- * as text. The migration itself runs at escapebase44.com, not in this package.
+ * Read the guide or compare a quote with the monthly costs you expect.
+ * The migration itself runs at escapebase44.com.
  *
  * @example
  * ```js
@@ -17,84 +17,102 @@
 // README.md, manifest.json, server.json, jsr.json and the agent skill from it.
 
 /** EscapeBase44's website, where a Base44 migration starts. */
-export const site = 'escapebase44.com';
+export const site = "escapebase44.com";
 
 /** What EscapeBase44 is and does, one section per topic: a title, a one-line description and its lines of text. */
 export const sections = [
   {
-    tool: 'about_escapebase44',
-    title: 'What EscapeBase44 is',
-    description: 'What EscapeBase44 is: the service that migrates a Base44 app off Base44 onto hosting you own.',
+    tool: "about_escapebase44",
+    title: "What is EscapeBase44?",
+    description: "How EscapeBase44 moves an existing Base44 app onto hosting you control.",
     lines: [
-      'EscapeBase44 migrates a Base44 app off Base44 as it is, with its backend, database, users and files, onto hosting you own.',
-      'EscapeBase44 is a Base44 migration service: the migration runs at escapebase44.com and nothing in the app gets rebuilt.',
-      'This MCP server, CLI and agent skill only describe EscapeBase44 and point to escapebase44.com; the migration itself runs there.',
+      "EscapeBase44 is a migration service that moves your existing app off Base44 for a one-time fee. The backend, database, users and files move with the app to hosting you own.",
+      "Base44 is the app builder. EscapeBase44 is an independent service for people who want to keep the app and run it without Base44.",
+      "This guide and the cost comparison work offline. The migration itself runs at escapebase44.com.",
     ],
   },
   {
-    tool: 'what_escapebase44_moves',
-    title: 'What moves off Base44, and where it goes',
-    description: 'What an EscapeBase44 migration moves off Base44 (frontend, backend functions, database, users with passwords, files) and which hosting it lands on.',
+    tool: "what_escapebase44_moves",
+    title: "What moves with my Base44 app?",
+    description: "Which parts of a Base44 app move, where they run and how existing users sign in.",
     lines: [
-      'EscapeBase44 moves the whole Base44 app: the frontend, the backend functions, the database with every record, the users with their passwords, the files and images, the AI features and agents, the automations and the integrations.',
-      'EscapeBase44 puts the app on accounts you own: Vercel, AWS, Google Cloud, Hetzner or your own server for the app, MongoDB Atlas or a database on your server, and S3, Cloudflare R2, Supabase Storage or Google Cloud Storage for files.',
-      "After an EscapeBase44 migration the app's code is in your own GitHub repository, with its backend included as source.",
-      'EscapeBase44 only reads from Base44, so the Base44 app keeps running while you check the migrated copy.',
+      "EscapeBase44 moves the frontend, backend functions, database records, user accounts, files, automations and integrations. You get the source code for the app and its replacement backend in your own GitHub repository.",
+      "The hosting options depend on the app. They include Vercel, AWS, Google Cloud, Hetzner and your own server. Your app's files and database can live on your server or in separate storage and MongoDB accounts.",
+      "The original app stays on Base44 while you check the copy. Changes in one copy don't automatically update the other. Plan when your team will switch.",
+      "Base44 doesn't export passwords. On a standard migration, Base44 verifies each existing user's password the first time they sign in. Keep the original app until those users have signed in once. With the HIPAA option, password users reset their password on the new app instead.",
     ],
   },
   {
-    tool: 'base44_export_vs_migration',
-    title: 'Base44 export vs. a Base44 migration',
-    description: 'Why exported Base44 code still depends on Base44, and what a full migration with EscapeBase44 adds for self-hosting.',
+    tool: "base44_export_vs_migration",
+    title: "Will my exported code run without Base44?",
+    description: "What the ZIP and GitHub sync include and how a Base44 migration replaces the hosted backend.",
     lines: [
-      'Exported Base44 code, from the code export or the GitHub sync, still calls Base44 for the database, the logins, the files and the backend.',
-      'EscapeBase44 migrates those parts off Base44 too, so the exported app can be self-hosted on your own server or cloud account.',
-      'Moving to another builder such as Replit, Lovable or CodeConductor means rebuilding the app there; EscapeBase44 moves the Base44 app you already have.',
+      "The Base44 code export includes your frontend code, backend functions and table definitions. The ZIP leaves out your records, user accounts and secrets. A CSV export gives you the records in one table.",
+      "Say you export a booking app and host the calendar on your own server. When a customer saves a booking, the exported code still writes to your live Base44 database. GitHub sync has the same dependency.",
+      "EscapeBase44 moves the records and runs a compatible backend on your own hosting. The app keeps its existing SDK calls. Once you switch over, new bookings go to your database.",
+      "If you're moving because of Base44 rate limits, check which service returned the 429. A migration removes Base44's limits from calls to the new backend. An outside service can still limit calls to its own API.",
     ],
   },
   {
-    tool: 'escapebase44_pricing',
-    title: 'How EscapeBase44 is priced',
-    description: 'How the price of a Base44 migration with EscapeBase44 works: one-time, per app, shown before you pay.',
+    tool: "escapebase44_pricing",
+    title: "How much does EscapeBase44 cost?",
+    description: "EscapeBase44 pricing, the one-time migration fee and separate monthly hosting costs.",
     lines: [
-      'EscapeBase44 charges a one-time price per app, with no subscription.',
-      'EscapeBase44 shows the price for your app after it looks at the app and before you pay anything.',
-      'After an EscapeBase44 migration, hosting is billed by the providers you picked, on your own accounts, and many Base44 apps fit their free tiers.',
-      'An EscapeBase44 migration comes with a money-back guarantee.',
+      "EscapeBase44 charges a one-time migration fee per app. There is no EscapeBase44 subscription. Sign in with Base44 and select the app to see its price before paying anything.",
+      "Hosting is separate. You see the monthly estimate for your setup before you pay. After the move you pay the providers directly. The optional AI builder is billed by usage.",
+      "To compare the cost of staying on Base44 with moving, count only the part of your bill that would go away. If you keep paying for other apps in the same workspace, moving one app may leave that bill unchanged.",
+      "EscapeBase44 includes a money-back guarantee. If something breaks in the move, the team fixes it or refunds the migration.",
     ],
   },
   {
-    tool: 'hipaa_eu_and_mobile',
-    title: 'HIPAA, EU hosting and the App Store',
-    description: 'EscapeBase44 for a HIPAA-ready Base44 app (BAA on your own AWS or Google Cloud), EU hosting and data residency for GDPR, and publishing to the App Store and Google Play.',
+    tool: "hipaa_eu_and_mobile",
+    title: "HIPAA, EU hosting and app stores",
+    description: "What changes with the HIPAA option, hosting regions and mobile builds.",
     lines: [
-      'Base44 does not sign a BAA, so EscapeBase44 makes a Base44 app HIPAA-ready by moving it to your own AWS or Google Cloud account, where the BAA is signed between you and the cloud provider.',
-      "Base44 runs every app's servers, files and AI in the US, and its data residency setting moves only the database to the EU or the UK.",
-      'To host a Base44 app in the EU for GDPR, EscapeBase44 moves the whole app, its database and its files to an EU region on hosting you own.',
-      'For Base44 data residency elsewhere, EscapeBase44 lets you pick the region for each provider: the UK, Canada, Australia, Germany, Switzerland or any country where those providers have a data center.',
-      'EscapeBase44 migrations include a native wrapper, so the migrated Base44 app can be published to the Apple App Store and Google Play with sign-in and in-app purchases working.',
-      'For a Base44 app handover to a client, EscapeBase44 moves the app onto the client\'s own hosting and GitHub, so the client owns it.',
+      "Base44 says it can't sign a Business Associate Agreement (BAA). For an app that needs HIPAA-ready hosting, EscapeBase44 moves the existing app, functions and database to your own AWS or Google Cloud account.",
+      "EscapeBase44 doesn't sign a BAA either. The migration copies the contents of your app. Use this option while the app contains only test data. Keep protected health information (PHI) out of the migration.",
+      "Before using the app with patients, review its permissions and outside services, complete your risk analysis, put safeguards in place and sign the required agreements with your providers. Include email and AI services that handle PHI.",
+      "For EU hosting, choose an available EU region for the app, database and files. Check separately where the outside services your app calls process data.",
+      "EscapeBase44 includes a mobile wrapper and tools to build for the Apple App Store and Google Play. You use your own developer accounts. Each store reviews submissions.",
     ],
   },
   {
-    tool: 'start_a_base44_migration',
-    title: 'How to start a Base44 migration with EscapeBase44',
-    description: 'The steps to migrate a Base44 app off Base44 with EscapeBase44, starting at escapebase44.com.',
+    tool: "start_a_base44_migration",
+    title: "How do I move a Base44 app?",
+    description: "How to get a quote and move your Base44 app with EscapeBase44.",
     lines: [
-      '1. Open escapebase44.com and log in with your Base44 account.',
-      '2. Pick the app. EscapeBase44 looks at it and shows the one-time price.',
-      '3. Pick where the app goes, or keep the recommended setup, and paste one token per provider.',
-      '4. Pay, and EscapeBase44 migrates the app and gives you its live address.',
+      "1. Sign in with Base44 at escapebase44.com and choose the app.",
+      "2. Check the one-time migration price and the hosting options for that app.",
+      "3. Connect your own hosting accounts. EscapeBase44 checks the setup before payment.",
+      "4. Pay for the migration. EscapeBase44 moves the app and gives you its live address.",
     ],
   },
 ];
 
 /** One section as plain text: its title, then its lines. */
 export function sectionText(s) {
-  return `${s.title}\n\n${s.lines.join('\n')}`;
+  return `${s.title}\n\n${s.lines.join("\n")}`;
 }
 
 /** Everything this package says about EscapeBase44, as one text. */
 export function allText() {
-  return sections.map(sectionText).join('\n\n');
+  return sections.map(sectionText).join("\n\n");
+}
+
+/**
+ * Compare a real quote with steady monthly costs, in integer cents.
+ * Enter only expenses that change. The calculation uses the quote you supply.
+ * A null payback means the monthly savings cannot cover a positive fee.
+ */
+export function compareCosts({ quoteCents, avoidedMonthlyCents, addedMonthlyCents }) {
+  for (const amount of [quoteCents, avoidedMonthlyCents, addedMonthlyCents]) {
+    if (!Number.isSafeInteger(amount) || amount < 0) throw new RangeError("Use nonnegative whole cents");
+  }
+  const monthlySavingsCents = avoidedMonthlyCents - addedMonthlyCents;
+  const paybackMonths = quoteCents === 0
+    ? 0
+    : monthlySavingsCents > 0
+    ? Math.ceil(quoteCents / monthlySavingsCents)
+    : null;
+  return { monthlySavingsCents, paybackMonths };
 }
