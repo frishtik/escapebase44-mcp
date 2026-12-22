@@ -23,6 +23,8 @@ On December 22 we ran those screens and functions locally in Chromium, Firefox a
 
 We checked the entire file against the original. We also selected a text file first. The form rejected it before making an upload request. [Base44 documents how private uploads and temporary links work.](https://docs.base44.com/developers/references/sdk/docs/type-aliases/integrations#uploadprivatefile)
 
+Knack's [feature checklist](https://docs.knack.com/docs/before-you-migrate-reviewing-your-apps-features) calls out files, reminders and AI summaries separately. We'd already checked where the form went. As soon as we added a button to attach a PDF, we had to check where the file went too.
+
 ## The oldest note disappeared from the prompt
 
 With 100 notes, the prompt went back to January 29, 2025. We added one more, dated December 30, 2026. Now the prompt went back to February 5, 2025.
