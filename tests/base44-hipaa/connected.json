@@ -1,0 +1,146 @@
+[
+  {
+    "engine": "chromium",
+    "version": "161.0.8219.4",
+    "sdk": "0.8.52",
+    "signedIn": true,
+    "writes": [
+      "Knack record",
+      "Private file stored",
+      "Knack file reference",
+      "Preview requested",
+      "Preview bytes matched",
+      "Reminder delivered"
+    ],
+    "sha256": "1e5b0fcffbcac0c1994f68ceeccecbbf7528017d4fc71f73ef0f7bb31d9367c8",
+    "afterRestart": {
+      "nameAndAppointmentSentence": "message store",
+      "recipientInEmailLog": true,
+      "diagnosisOrPlanStringInLocalAppDatabase": false
+    },
+    "bytes": 1565,
+    "mode": "link",
+    "outbox": "address, app name and link in email, date and name visible after Open message",
+    "sameFileAndReminderAfterRestart": true
+  },
+  {
+    "engine": "chromium",
+    "version": "161.0.8219.4",
+    "sdk": "0.8.52",
+    "signedIn": true,
+    "writes": [
+      "Knack record",
+      "Private file stored",
+      "Knack file reference",
+      "Preview requested",
+      "Preview bytes matched",
+      "Reminder delivered"
+    ],
+    "sha256": "1e5b0fcffbcac0c1994f68ceeccecbbf7528017d4fc71f73ef0f7bb31d9367c8",
+    "afterRestart": {
+      "nameAndAppointmentSentence": "test inbox",
+      "recipientInEmailLog": true,
+      "diagnosisOrPlanStringInLocalAppDatabase": false
+    },
+    "bytes": 1565,
+    "mode": "inline",
+    "outbox": "date and name in email",
+    "sameFileAndReminderAfterRestart": true
+  },
+  {
+    "engine": "firefox",
+    "version": "162.0.1",
+    "sdk": "0.8.52",
+    "signedIn": true,
+    "writes": [
+      "Knack record",
+      "Private file stored",
+      "Knack file reference",
+      "Preview requested",
+      "Preview bytes matched",
+      "Reminder delivered"
+    ],
+    "sha256": "1e5b0fcffbcac0c1994f68ceeccecbbf7528017d4fc71f73ef0f7bb31d9367c8",
+    "afterRestart": {
+      "nameAndAppointmentSentence": "message store",
+      "recipientInEmailLog": true,
+      "diagnosisOrPlanStringInLocalAppDatabase": false
+    },
+    "bytes": 1565,
+    "mode": "link",
+    "outbox": "address, app name and link in email, date and name visible after Open message",
+    "sameFileAndReminderAfterRestart": true
+  },
+  {
+    "engine": "firefox",
+    "version": "162.0.1",
+    "sdk": "0.8.52",
+    "signedIn": true,
+    "writes": [
+      "Knack record",
+      "Private file stored",
+      "Knack file reference",
+      "Preview requested",
+      "Preview bytes matched",
+      "Reminder delivered"
+    ],
+    "sha256": "1e5b0fcffbcac0c1994f68ceeccecbbf7528017d4fc71f73ef0f7bb31d9367c8",
+    "afterRestart": {
+      "nameAndAppointmentSentence": "test inbox",
+      "recipientInEmailLog": true,
+      "diagnosisOrPlanStringInLocalAppDatabase": false
+    },
+    "bytes": 1565,
+    "mode": "inline",
+    "outbox": "date and name in email",
+    "sameFileAndReminderAfterRestart": true
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "sdk": "0.8.52",
+    "signedIn": true,
+    "writes": [
+      "Knack record",
+      "Private file stored",
+      "Knack file reference",
+      "Preview requested",
+      "Preview bytes matched",
+      "Reminder delivered"
+    ],
+    "sha256": "1e5b0fcffbcac0c1994f68ceeccecbbf7528017d4fc71f73ef0f7bb31d9367c8",
+    "afterRestart": {
+      "nameAndAppointmentSentence": "message store",
+      "recipientInEmailLog": true,
+      "diagnosisOrPlanStringInLocalAppDatabase": false
+    },
+    "bytes": 1565,
+    "mode": "link",
+    "outbox": "address, app name and link in email, date and name visible after Open message",
+    "sameFileAndReminderAfterRestart": true
+  },
+  {
+    "engine": "webkit",
+    "version": "27.2",
+    "sdk": "0.8.52",
+    "signedIn": true,
+    "writes": [
+      "Knack record",
+      "Private file stored",
+      "Knack file reference",
+      "Preview requested",
+      "Preview bytes matched",
+      "Reminder delivered"
+    ],
+    "sha256": "1e5b0fcffbcac0c1994f68ceeccecbbf7528017d4fc71f73ef0f7bb31d9367c8",
+    "afterRestart": {
+      "nameAndAppointmentSentence": "test inbox",
+      "recipientInEmailLog": true,
+      "diagnosisOrPlanStringInLocalAppDatabase": false
+    },
+    "bytes": 1565,
+    "mode": "inline",
+    "outbox": "date and name in email",
+    "sameFileAndReminderAfterRestart": true
+  }
+]

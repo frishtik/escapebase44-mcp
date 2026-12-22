@@ -37,14 +37,23 @@ That's how this particular app was written. Moving the app leaves that behavior 
 
 ## What changes with EscapeBase44's HIPAA option?
 
-We ran the same reminder through the two mail settings in the backend EscapeBase44 supplies. We used a local database and test inbox.
+We kept the intake screens and the reminder function Base44 wrote. Then we ran them against the backend EscapeBase44 supplies. We wanted to know what would happen the next time someone filled out the form.
 
-- **Ordinary email.** The inbox received the original subject and the full reminder, including the name and appointment date.
-- **HIPAA option.** The inbox received the app name and a link. The recipient address was still visible. The original subject and body stayed on the app's server. Following the link brought up an **Open message** button. Pressing it showed the reminder.
+**The form still called Knack.** Moving the app leaves its direct connections to other services in place. But when we attached a PDF, the app saved it through the new backend in our test storage. Our simulated Knack service got just the reference. We pressed **View Intake Form** and checked all 1,565 bytes against the original.
 
-We also put the same PDF through the backend's private file service with simulated S3 storage. We opened the temporary link and got the identical 1,565 bytes back.
+Then we pressed **Email Reminder**. We tried the same appointment with both mail settings.
 
-These were separate checks of the app and the delivery and storage components. We didn't migrate Knack, test Knack Health, deploy to a cloud account, send real email or ask a model to summarize records.
+| What we checked | Ordinary email | HIPAA option |
+| --- | --- | --- |
+| What arrived in the test inbox? | The reminder, including the name and appointment date | The app name and a link |
+| Where could the recipient read the date? | In the email | On the app's server after pressing **Open message** |
+| Did the app's email log include the recipient address? | Yes | Yes |
+
+Opening the link in a fresh browser showed a notice. We could read the reminder after pressing the button, without signing in. Anyone who has that link can open the message.
+
+We restarted the server. The original message link still worked and the PDF matched the original again.
+
+[All six runs](./connected.json) used a made-up patient, a local server and database, a test inbox and simulated Knack and S3 services. We ran each setting in Chromium, Firefox and WebKit. We checked the bytes the preview opened, without testing how each browser displays a PDF. We didn't migrate a live clinic, test Knack Health, deploy to a cloud account or send real email.
 
 ## Before you use real records
 

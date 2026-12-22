@@ -54,7 +54,7 @@ EscapeBase44 includes a mobile wrapper and tools to build for the Apple App Stor
 
 ## Where does a Base44 clinic app send an intake PDF?
 
-Our app sent the patient form to Knack. When we replayed the upload locally, the PDF went to the simulated Base44 file service. Knack received just a reference.
+We ran the same intake form on the backend EscapeBase44 supplies. In our local test the form still called Knack. The PDF went to our test storage. With the HIPAA option, the reminder opened on the app's server.
 
 See [the clinic app test and fillable HIPAA worksheet](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md), including what reached the inbox under each EscapeBase44 mail setting.
 
