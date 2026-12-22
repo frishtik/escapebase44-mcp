@@ -1,0 +1,90 @@
+{
+  "date": "2026-12-22",
+  "tested_by": "EscapeBase44",
+  "source": "Published Base44 notes app with one test member and one synthetic note",
+  "destination": "Three independent local copies of the same migrated data in MongoDB 7.0.50",
+  "client": "Base44 JavaScript SDK 0.8.70, HTTP for reset and refusal checks",
+  "email": "Reset messages went to a local test outbox",
+  "original_note_verified": "2026-12-22T01:57:27.939Z",
+  "database_copied": "2026-12-22T01:57:38.093Z",
+  "cases": [
+    {
+      "first_check": "The first check went to the published Base44 app",
+      "original_password_accepted_on_first_attempt": true,
+      "reset_messages": 0,
+      "after_sign_in": {
+        "at": "2026-12-22T01:57:42.799Z",
+        "same_account_id": true,
+        "role": "user",
+        "same_note_id": true,
+        "same_author": true,
+        "same_text": true,
+        "notes_after_new_save": 2
+      },
+      "after_restart": {
+        "at": "2026-12-22T01:57:44.631Z",
+        "fresh_sign_in": true,
+        "same_account_id": true,
+        "role": "user",
+        "both_notes_unchanged": true,
+        "original_password_checks": 0
+      }
+    },
+    {
+      "first_check": "A local service returned HTTP 503 for the first check",
+      "original_password_accepted_on_first_attempt": false,
+      "original_attempt": "2026-12-22T01:57:48.464Z",
+      "reset_messages": 1,
+      "password_changed": "2026-12-22T01:57:48.677Z",
+      "same_id_on_reset": true,
+      "after_sign_in": {
+        "at": "2026-12-22T01:57:48.970Z",
+        "same_account_id": true,
+        "role": "user",
+        "same_note_id": true,
+        "same_author": true,
+        "same_text": true,
+        "notes_after_new_save": 2
+      },
+      "after_restart": {
+        "at": "2026-12-22T01:57:50.784Z",
+        "fresh_sign_in": true,
+        "same_account_id": true,
+        "role": "user",
+        "both_notes_unchanged": true,
+        "original_password_checks": 0
+      }
+    },
+    {
+      "first_check": "First sign-in checks with Base44 were switched off",
+      "original_password_accepted_on_first_attempt": false,
+      "original_attempt": "2026-12-22T01:57:54.637Z",
+      "reset_messages": 1,
+      "password_changed": "2026-12-22T01:57:54.854Z",
+      "same_id_on_reset": true,
+      "after_sign_in": {
+        "at": "2026-12-22T01:57:55.127Z",
+        "same_account_id": true,
+        "role": "user",
+        "same_note_id": true,
+        "same_author": true,
+        "same_text": true,
+        "notes_after_new_save": 2
+      },
+      "after_restart": {
+        "at": "2026-12-22T01:57:56.955Z",
+        "fresh_sign_in": true,
+        "same_account_id": true,
+        "role": "user",
+        "both_notes_unchanged": true,
+        "original_password_checks": 0
+      }
+    }
+  ],
+  "back_on_base44": {
+    "at": "2026-12-22T01:57:58.839Z",
+    "original_password_worked": true,
+    "notes": 1
+  },
+  "test_member_removed": "2026-12-22T01:58:04.916Z"
+}

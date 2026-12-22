@@ -18,6 +18,26 @@ We build EscapeBase44. On December 21, 2026 we ran the following test on our own
 
 Removing the member from Base44 didn't revoke access on the copy. If someone leaves your team after the move, remove them on the new app.
 
+## What if the original app is already offline?
+
+A password reset on the new app got our member back into the same account, with the same note. They didn't have to register again.
+
+On December 22, 2026 we saved a new test note on Base44 and moved the database with EscapeBase44. We made three separate local copies of that database so the first sign-in on one couldn't affect the others.
+
+| First sign-in | What worked | Notes after restart |
+| --- | --- | ---: |
+| The published Base44 app answered | Original password | 2 |
+| We simulated an outage on the first check | One reset on the copy | 2 |
+| We switched off the Base44 check | One reset on the copy | 2 |
+
+In the last two cases, the old password failed first. We requested a reset on each copy and used the link in its test inbox. In all three copies, the member ID and role matched. The note had the same ID, text and author. We then saved a second note in each copy.
+
+We restarted each copy and signed in again without access to Base44. Both notes opened on each one. Back on Base44 the original password still worked, and only the first note was there.
+
+The outage was a local service returning HTTP 503. The third test used the password setting for HIPAA migrations. We didn't cancel a plan, interrupt the live app, test email delivery or deploy a healthcare app.
+
+[Compare the three sign-in results](./first-sign-in.json)
+
 ## Can an old record still open its attachment?
 
 We tested two more apps of ours.
@@ -27,6 +47,6 @@ We tested two more apps of ours.
 
 ## What this covers
 
-These are our own tests with synthetic data. We used the Base44 JavaScript SDK 0.8.70 for the member and upload tests, the EscapeBase44 migration and backend code, a local MongoDB database and a local S3 emulator. We checked the backend through the app's API. The password reset email went to a test outbox. These checks cover email and password sign-in and public files. We didn't test cloud deployment, social sign-in or private files.
+These are our own tests with synthetic data. We used the Base44 JavaScript SDK 0.8.70 for the member and upload tests, the EscapeBase44 migration and backend code, a local MongoDB database and a local S3 emulator. We checked the backend through the app's API. Password reset messages went to a local test outbox. These checks cover email and password sign-in and public files. We didn't test cloud deployment, social sign-in or private files.
 
-[Read the test results](./results.json) · [Base44's documentation on app authentication](https://docs.base44.com/developers/references/sdk/docs/interfaces/auth)
+[Read the December 21 results](./results.json) · [Base44's documentation on app authentication](https://docs.base44.com/developers/references/sdk/docs/interfaces/auth)
