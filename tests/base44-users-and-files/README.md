@@ -38,6 +38,8 @@ The outage was a local service returning HTTP 503. The third test used the passw
 
 [Compare the three sign-in results](./first-sign-in.json)
 
+We also checked [what failed in Base44’s 2026 incident history](./status.md). You can compare a failed sign-in with a failure in the editor, file uploads or a connected service.
+
 ## Can an old record still open its attachment?
 
 We tested two more apps of ours.
