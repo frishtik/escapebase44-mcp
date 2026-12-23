@@ -1,0 +1,183 @@
+{
+  "started": "2026-12-23T02:38:58.153Z",
+  "finished": "2026-12-23T02:39:09.586Z",
+  "results": [
+    {
+      "sample": 1,
+      "files": 130,
+      "jsonAndJsonc": 31,
+      "csv": 0,
+      "login": {
+        "appSwitches": 7,
+        "enabled": 2,
+        "customDirectory": false,
+        "authConfigs": 0,
+        "filesWithSwitchKeys": 0
+      },
+      "agents": {
+        "saved": 12,
+        "inZip": 12,
+        "sameNameAndInstructions": 12
+      },
+      "tables": {
+        "saved": 14,
+        "inZip": 14,
+        "sameNameAndFieldNames": 14
+      },
+      "connectors": {
+        "inZip": 0,
+        "withScopesList": 0,
+        "typeAndScopesOnly": 0
+      }
+    },
+    {
+      "sample": 2,
+      "files": 107,
+      "jsonAndJsonc": 11,
+      "csv": 0,
+      "login": {
+        "appSwitches": 7,
+        "enabled": 2,
+        "customDirectory": false,
+        "authConfigs": 0,
+        "filesWithSwitchKeys": 0
+      },
+      "agents": {
+        "saved": 0,
+        "inZip": 0,
+        "sameNameAndInstructions": 0
+      },
+      "tables": {
+        "saved": 5,
+        "inZip": 5,
+        "sameNameAndFieldNames": 5
+      },
+      "connectors": {
+        "inZip": 0,
+        "withScopesList": 0,
+        "typeAndScopesOnly": 0
+      }
+    },
+    {
+      "sample": 3,
+      "files": 111,
+      "jsonAndJsonc": 17,
+      "csv": 0,
+      "login": {
+        "appSwitches": 7,
+        "enabled": 2,
+        "customDirectory": false,
+        "authConfigs": 0,
+        "filesWithSwitchKeys": 0
+      },
+      "agents": {
+        "saved": 0,
+        "inZip": 0,
+        "sameNameAndInstructions": 0
+      },
+      "tables": {
+        "saved": 2,
+        "inZip": 2,
+        "sameNameAndFieldNames": 2
+      },
+      "connectors": {
+        "inZip": 10,
+        "withScopesList": 10,
+        "typeAndScopesOnly": 10
+      },
+      "connectionCheck": {
+        "listedByApp": 10,
+        "forTypesInZip": {
+          "active": 8,
+          "expired": 2,
+          "disconnected": 0,
+          "unlisted": 0
+        }
+      }
+    },
+    {
+      "sample": 4,
+      "files": 100,
+      "jsonAndJsonc": 6,
+      "csv": 0,
+      "login": {
+        "appSwitches": 7,
+        "enabled": 2,
+        "customDirectory": false,
+        "authConfigs": 0,
+        "filesWithSwitchKeys": 0
+      },
+      "agents": {
+        "saved": 0,
+        "inZip": 0,
+        "sameNameAndInstructions": 0
+      },
+      "tables": {
+        "saved": 1,
+        "inZip": 1,
+        "sameNameAndFieldNames": 1
+      },
+      "connectors": {
+        "inZip": 0,
+        "withScopesList": 0,
+        "typeAndScopesOnly": 0
+      }
+    },
+    {
+      "sample": 5,
+      "files": 116,
+      "jsonAndJsonc": 8,
+      "csv": 0,
+      "login": {
+        "appSwitches": 7,
+        "enabled": 2,
+        "customDirectory": false,
+        "authConfigs": 0,
+        "filesWithSwitchKeys": 0
+      },
+      "agents": {
+        "saved": 0,
+        "inZip": 0,
+        "sameNameAndInstructions": 0
+      },
+      "tables": {
+        "saved": 3,
+        "inZip": 3,
+        "sameNameAndFieldNames": 3
+      },
+      "connectors": {
+        "inZip": 0,
+        "withScopesList": 0,
+        "typeAndScopesOnly": 0
+      }
+    },
+    {
+      "sample": 6,
+      "files": 103,
+      "jsonAndJsonc": 9,
+      "csv": 0,
+      "login": {
+        "appSwitches": 7,
+        "enabled": 2,
+        "customDirectory": false,
+        "authConfigs": 0,
+        "filesWithSwitchKeys": 0
+      },
+      "agents": {
+        "saved": 1,
+        "inZip": 1,
+        "sameNameAndInstructions": 1
+      },
+      "tables": {
+        "saved": 3,
+        "inZip": 3,
+        "sameNameAndFieldNames": 3
+      },
+      "connectors": {
+        "inZip": 0,
+        "withScopesList": 0,
+        "typeAndScopesOnly": 0
+      }
+    }
+  ]
+}

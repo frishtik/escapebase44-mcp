@@ -27,6 +27,8 @@ Base44 doesn't export passwords. On a standard migration, Base44 verifies each e
 
 The Base44 code export includes your frontend code, backend functions and table definitions. The ZIP leaves out your records, user accounts and secrets. A CSV export gives you the records in one table.
 
+We checked six Base44 ZIPs at EscapeBase44. All 13 agents' names and instructions matched the originals. One ZIP had ten connector files, even though Base44 listed two connections as expired. None of the six included the usual login settings file.
+
 Say you export a booking app and host the calendar on your own server. When a customer saves a booking, the exported code still writes to your live Base44 database. GitHub sync has the same dependency.
 
 EscapeBase44 moves the records and runs a compatible backend on your own hosting. The app keeps its existing SDK calls. Once you switch over, new bookings go to your database.
