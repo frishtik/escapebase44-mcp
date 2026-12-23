@@ -44,4 +44,4 @@ We used an internal test checkout with EscapeBase44. We hosted the app, MongoDB 
 
 We used one test app and simulated orders. We didn't test payment or send anything to a printer. Keep your own Base44 app available while you check the copy. On a standard move, existing password users need the original app the first time they sign in with their old password.
 
-[Order history and print results for each check](./orders.csv) · [File checksums, versions and database counts](./results.json) · [What if a customer signs up during the move?](../base44-users-and-files/late-signup.md)
+[Compare two exports and check the artwork](./compare-exports.md) · [Order history and print results for each check](./orders.csv) · [File checksums, versions and database counts](./results.json) · [What if a customer signs up during the move?](../base44-users-and-files/late-signup.md)

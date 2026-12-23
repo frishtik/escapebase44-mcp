@@ -46,7 +46,7 @@ In a second test we kept track of each amount and tried two more page sizes. Tha
 | 500 per page | 5,078 | 5,100 | 5,100 | 5,100 |
 | 100 per page | 5,019 | 5,100 | 5,100 | 5,100 |
 
-[Open the counts from the second test (CSV)](./copies-per-amount.csv) · [Read both sets of results](./results.json)
+[Check all 18 reports, including the 81 missing orders](./reconcile.md) · [Open the counts from the second test (CSV)](./copies-per-amount.csv) · [Read both sets of results](./results.json)
 
 In the CSV, each row is one order. The first column gives its value in cents. Orders in the same creation group have the same timestamp. Columns C through T count how often a report returned that order. A zero means it was missing. A two means the report counted it twice.
 
