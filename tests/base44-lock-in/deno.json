@@ -1,0 +1,5 @@
+{
+  "imports": {
+    "@escapebase44/base44-lock-in": "jsr:@escapebase44/base44-lock-in@1.0.0"
+  }
+}

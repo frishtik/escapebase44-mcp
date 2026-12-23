@@ -1,0 +1,16 @@
+{
+  "version": "5",
+  "specifiers": {
+    "jsr:@escapebase44/base44-lock-in@1.0.0": "1.0.0"
+  },
+  "jsr": {
+    "@escapebase44/base44-lock-in@1.0.0": {
+      "integrity": "9f15dac24282d5b6583ee1608a11d73dd8f69fcd19a32b882eeb8a831ef5f655"
+    }
+  },
+  "workspace": {
+    "dependencies": [
+      "jsr:@escapebase44/base44-lock-in@1.0.0"
+    ]
+  }
+}

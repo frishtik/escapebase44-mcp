@@ -12,7 +12,7 @@ Your screens, backend functions, database records, accounts, files, automations 
 
 We tested this with a print shop. We moved the shop with EscapeBase44 and signed in once. Then we deleted the original app on Base44. The same customer opened the old artwork, ordered 115 more postcards and uploaded a second PDF. We restarted the server. The customer could still open all three of their orders and both PDFs.
 
-[See the original Base44 shop, both ZIP tests and the new order after the move.](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/README.md)
+[See the original Base44 shop, both ZIP tests and the new order after the move.](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/README.md) [Check the timing of the new order and a second booking in our test portal.](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-lock-in/README.md)
 
 The hosting options depend on the app. They include Vercel, AWS, Google Cloud, Hetzner and your own server. Your app's files and database can live on your server or in separate storage and MongoDB accounts.
 
