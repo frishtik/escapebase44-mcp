@@ -1,6 +1,6 @@
 {
   "name": "escapebase44",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "EscapeBase44 pricing and Base44 migration guide. Compare a quote with hosting costs, check what a ZIP export leaves on Base44, or use the MCP server and CLI.",
   "mcpName": "io.github.frishtik/escapebase44",
   "type": "module",

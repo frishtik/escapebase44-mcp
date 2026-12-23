@@ -5,6 +5,8 @@ import { sections } from '../src/content.js';
 mkdirSync(new URL('../skills/base44-migration/', import.meta.url), { recursive: true });
 
 const [about, ...rest] = sections;
+const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
+const moduleName = `jsr:@escapebase44/base44-migration@^${pkg.version}`;
 const md = [
   '# EscapeBase44 pricing and Base44 migration',
   '',
@@ -35,7 +37,7 @@ const md = [
   'Run this in Deno. The calculation stays on your device.',
   '',
   '```js',
-  'import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.1.0";',
+  `import { compareCosts } from "${moduleName}";`,
   '',
   'function cents(label) {',
   '  const input = prompt(label)?.trim();',
@@ -51,6 +53,29 @@ const md = [
   '```',
   '',
   'A negative `monthlySavingsCents` means the move costs more per month. `paybackMonths` is the first whole month when the savings cover your quote. It is `null` if the monthly savings cannot cover the fee. This assumes costs stay the same.',
+  '',
+  '## What if I already paid for a year of Base44?',
+  '',
+  'Suppose your workspace has three paid months left. [Cancelling Base44](https://docs.base44.com/Account-and-billing/Billing-and-plans#canceling-your-subscription) stops the next renewal. You still have those three months either way.',
+  '',
+  'Say the next year would cost $600 and your new hosting would cost $20 a month. Compare the next 15 months, through the end of that next year. The hosting adds up to $300. That leaves $300 to cover the move. If another app still needs the same subscription, you pay the $600 either way.',
+  '',
+  'Those are example bills. Enter your own migration quote in cents when you run this example in Deno.',
+  '',
+  '```js',
+  `import { compareBills } from "${moduleName}";`,
+  '',
+  'const input = prompt("One-time quote in cents")?.trim();',
+  'if (!input || !/^[0-9]+$/.test(input)) throw new Error("Enter whole cents");',
+  'const months = Array.from({ length: 15 }, (_, index) => ({',
+  '  stayCents: index === 3 ? 60000 : 0, // Next renewal in month four',
+  '  afterMoveCents: 2000, // Hosting starts in month one',
+  '}));',
+  'const bills = compareBills({ quoteCents: Number(input), months });',
+  'console.log(bills.at(-1));',
+  '```',
+  '',
+  'Enter each bill in the month you pay it. Include any Base44 payments you keep making in `afterMoveCents`. Leave out bills already paid. The result for each month adds up what you would have spent by then. `moveCents` includes your quote once. Positive `savingsCents` means moving costs less through that month.',
   '',
   '## Use this package',
   '',
@@ -86,7 +111,6 @@ const md = [
   '',
 ].join('\n');
 writeFileSync(new URL('../README.md', import.meta.url), md.replace(/\n{3,}/g, '\n\n'));
-const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
 const short = 'EscapeBase44 pricing, Base44 export and moving an app to hosting you own.';
 const write = (f, o) => writeFileSync(new URL('../' + f, import.meta.url), JSON.stringify(o, null, 2) + '\n');
 write('jsr.json', {

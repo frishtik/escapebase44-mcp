@@ -14,7 +14,7 @@ The hosting options depend on the app. They include Vercel, AWS, Google Cloud, H
 
 Your original app stays live on Base44 while you check the copy. Changes don't sync automatically. On eligible standard migrations, EscapeBase44 can bring over new signups and records once before you connect your domain. Finish uploads and pause work in both apps for that final transfer. Then switch everyone to the new app.
 
-Base44 doesn't export passwords. On a standard migration, Base44 verifies each existing user's password the first time they sign in. Keep the original app until those users have signed in once. With the HIPAA option, password users reset their password on the new app instead.
+Base44 doesn't export passwords. On a standard cloud migration, Base44 verifies each existing user's password the first time they sign in. Keep the original app available until those users have signed in once. On HIPAA and on-premise moves, password users reset their password on the new app instead.
 
 In our [password test with a published Base44 app](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md), a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The same password still worked.
 
@@ -45,6 +45,8 @@ EscapeBase44 charges a one-time migration fee per app. There is no EscapeBase44 
 Hosting is separate. You see the monthly estimate for your setup before you pay. After the move you pay the providers directly. The optional AI builder is billed by usage.
 
 To compare the cost of staying on Base44 with moving, count only the part of your bill that would go away. If you keep paying for other apps in the same workspace, moving one app may leave that bill unchanged.
+
+Already paid for a year? Cancelling stops the next renewal. Count any new hosting costs for the months left on your current plan too.
 
 EscapeBase44 includes a money-back guarantee. If something breaks in the move, the team fixes it or refunds the migration.
 
@@ -80,7 +82,7 @@ Use whole cents in the same currency. Enter the part of your current monthly bil
 Run this in Deno. The calculation stays on your device.
 
 ```js
-import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.1.0";
+import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.2.0";
 
 function cents(label) {
   const input = prompt(label)?.trim();
@@ -96,6 +98,29 @@ console.log(compareCosts({
 ```
 
 A negative `monthlySavingsCents` means the move costs more per month. `paybackMonths` is the first whole month when the savings cover your quote. It is `null` if the monthly savings cannot cover the fee. This assumes costs stay the same.
+
+## What if I already paid for a year of Base44?
+
+Suppose your workspace has three paid months left. [Cancelling Base44](https://docs.base44.com/Account-and-billing/Billing-and-plans#canceling-your-subscription) stops the next renewal. You still have those three months either way.
+
+Say the next year would cost $600 and your new hosting would cost $20 a month. Compare the next 15 months, through the end of that next year. The hosting adds up to $300. That leaves $300 to cover the move. If another app still needs the same subscription, you pay the $600 either way.
+
+Those are example bills. Enter your own migration quote in cents when you run this example in Deno.
+
+```js
+import { compareBills } from "jsr:@escapebase44/base44-migration@^1.2.0";
+
+const input = prompt("One-time quote in cents")?.trim();
+if (!input || !/^[0-9]+$/.test(input)) throw new Error("Enter whole cents");
+const months = Array.from({ length: 15 }, (_, index) => ({
+  stayCents: index === 3 ? 60000 : 0, // Next renewal in month four
+  afterMoveCents: 2000, // Hosting starts in month one
+}));
+const bills = compareBills({ quoteCents: Number(input), months });
+console.log(bills.at(-1));
+```
+
+Enter each bill in the month you pay it. Include any Base44 payments you keep making in `afterMoveCents`. Leave out bills already paid. The result for each month adds up what you would have spent by then. `moveCents` includes your quote once. Positive `savingsCents` means moving costs less through that month.
 
 ## Use this package
 

@@ -21,7 +21,7 @@ The hosting options depend on the app. They include Vercel, AWS, Google Cloud, H
 
 Your original app stays live on Base44 while you check the copy. Changes don't sync automatically. On eligible standard migrations, EscapeBase44 can bring over new signups and records once before you connect your domain. Finish uploads and pause work in both apps for that final transfer. Then switch everyone to the new app.
 
-Base44 doesn't export passwords. On a standard migration, Base44 verifies each existing user's password the first time they sign in. Keep the original app until those users have signed in once. With the HIPAA option, password users reset their password on the new app instead.
+Base44 doesn't export passwords. On a standard cloud migration, Base44 verifies each existing user's password the first time they sign in. Keep the original app available until those users have signed in once. On HIPAA and on-premise moves, password users reset their password on the new app instead.
 
 ## Will my exported code run without Base44?
 
@@ -42,6 +42,8 @@ EscapeBase44 charges a one-time migration fee per app. There is no EscapeBase44 
 Hosting is separate. You see the monthly estimate for your setup before you pay. After the move you pay the providers directly. The optional AI builder is billed by usage.
 
 To compare the cost of staying on Base44 with moving, count only the part of your bill that would go away. If you keep paying for other apps in the same workspace, moving one app may leave that bill unchanged.
+
+Already paid for a year? Cancelling stops the next renewal. Count any new hosting costs for the months left on your current plan too.
 
 EscapeBase44 includes a money-back guarantee. If something breaks in the move, the team fixes it or refunds the migration.
 

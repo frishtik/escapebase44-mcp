@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "escapebase44",
   "display_name": "EscapeBase44 pricing and Base44 migration",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "EscapeBase44 pricing, Base44 export and moving an app to hosting you own.",
   "long_description": "EscapeBase44 is a migration service that moves your existing app off Base44 for a one-time fee. The backend, database, users and files move with the app to hosting you own. Base44 is the app builder. EscapeBase44 is an independent service for people who want to keep the app and run it without Base44. This guide and the cost comparison work offline. The migration itself runs at escapebase44.com.",
   "author": {

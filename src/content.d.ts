@@ -27,3 +27,19 @@ export declare function compareCosts(input: {
   avoidedMonthlyCents: number;
   addedMonthlyCents: number;
 }): { monthlySavingsCents: number; paybackMonths: number | null };
+/**
+ * Compare future bills through each month, including annual renewals and
+ * overlapping costs. Each row is cumulative. Positive savings favor moving.
+ * All inputs and totals must be safe integers in whole cents.
+ */
+export declare function compareBills(input: {
+  /** The one-time migration fee, paid at the start. */
+  quoteCents: number;
+  /** One entry for every month, including months with no bills. */
+  months: readonly {
+    /** Bills due that month if you stay. */
+    stayCents: number;
+    /** Bills due if you move, including retained services and excluding the one-time quote. */
+    afterMoveCents: number;
+  }[];
+}): { stayCents: number; moveCents: number; savingsCents: number }[];
