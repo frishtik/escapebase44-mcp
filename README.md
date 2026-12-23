@@ -1,14 +1,18 @@
 # EscapeBase44 pricing and Base44 migration
 
-EscapeBase44 is a migration service that moves your existing app off Base44 for a one-time fee. The backend, database, users and files move with the app to hosting you own.
+EscapeBase44 moves your whole Base44 app to hosting you own for a one-time fee. You keep the app you built. You don't pay a developer to build it again.
 
-Base44 is the app builder. EscapeBase44 is an independent service for people who want to keep the app and run it without Base44.
+Base44's code export leaves out the backend that signs customers in, saves orders and decides who can see them. At EscapeBase44 we reverse-engineered that backend and built a replacement. You get its source code too.
 
-This guide and the cost comparison work offline. The migration itself runs at escapebase44.com.
+EscapeBase44 is independent of Base44. This guide and the cost comparison work offline. The migration itself runs at escapebase44.com.
 
 ## What moves with my Base44 app?
 
-EscapeBase44 moves the frontend, backend functions, database records, user accounts, files, automations and integrations. You get the source code for the app and its replacement backend in your own GitHub repository.
+Your screens, backend functions, database records, accounts, files, automations and integrations move with the app. Your private GitHub repository includes the code for your app and the server that runs it.
+
+We tested this with a print shop. We moved the shop with EscapeBase44 and signed in once. Then we deleted the original app on Base44. The same customer opened the old artwork, ordered 115 more postcards and uploaded a second PDF. We restarted the server. The customer could still open all three of their orders and both PDFs.
+
+[See the original Base44 shop, both ZIP tests and the new order after the move.](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/README.md)
 
 The hosting options depend on the app. They include Vercel, AWS, Google Cloud, Hetzner and your own server. Your app's files and database can live on your server or in separate storage and MongoDB accounts.
 
@@ -24,13 +28,15 @@ We tried it with a [live migration to Vercel and MongoDB Atlas](https://github.c
 
 ## Will my exported code run without Base44?
 
-The Base44 code export includes your frontend code, backend functions and table definitions. The ZIP leaves out your records, user accounts and secrets. A CSV export gives you the records in one table.
+A ZIP alone won't take a working store off Base44. The export includes your screens, the functions you wrote and the definitions of your tables. Even a full-stack export with server.js leaves out Base44's backend. Your records, user accounts and secrets stay on Base44.
+
+We exported our print shop twice, first empty and then with three orders and a customer upload. All 114 files were identical. We ran the ZIP locally and got an empty shop. In remote mode the orders came back. An order we placed on our laptop turned up in the original shop on Base44.
+
+If a migration service puts your site on a new host, check where the next order lands. If Base44 still saves it, you're still on Base44. With EscapeBase44 your existing code uses the replacement backend on your server and saves the order to your database.
+
+A GitHub sync gives you the code. You can also download a CSV for each table. Neither gives you the server that runs your app.
 
 We checked six Base44 ZIPs at EscapeBase44. All 13 agents' names and instructions matched the originals. One ZIP had ten connector files, even though Base44 listed two connections as expired. None of the six included the usual login settings file.
-
-Say you export a booking app and host the calendar on your own server. When a customer saves a booking, the exported code still writes to your live Base44 database. GitHub sync has the same dependency.
-
-EscapeBase44 moves the records and runs a compatible backend on your own hosting. The app keeps its existing SDK calls. Once you switch over, new bookings go to your database.
 
 If you're moving because of Base44 rate limits, check which service returned the 429. A migration removes Base44's limits from calls to the new backend. An outside service can still limit calls to its own API.
 
@@ -82,7 +88,7 @@ Use whole cents in the same currency. Enter the part of your current monthly bil
 Run this in Deno. The calculation stays on your device.
 
 ```js
-import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.2.0";
+import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.2.1";
 
 function cents(label) {
   const input = prompt(label)?.trim();
@@ -108,7 +114,7 @@ Say the next year would cost $600 and your new hosting would cost $20 a month. C
 Those are example bills. Enter your own migration quote in cents when you run this example in Deno.
 
 ```js
-import { compareBills } from "jsr:@escapebase44/base44-migration@^1.2.0";
+import { compareBills } from "jsr:@escapebase44/base44-migration@^1.2.1";
 
 const input = prompt("One-time quote in cents")?.trim();
 if (!input || !/^[0-9]+$/.test(input)) throw new Error("Enter whole cents");

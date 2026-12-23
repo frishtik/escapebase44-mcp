@@ -3,13 +3,13 @@
   "name": "io.github.frishtik/escapebase44",
   "title": "EscapeBase44 pricing and Base44 migration",
   "description": "EscapeBase44 pricing, Base44 export and moving an app to hosting you own.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "websiteUrl": "https://escapebase44.com",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "escapebase44",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "transport": {
         "type": "stdio"
       },

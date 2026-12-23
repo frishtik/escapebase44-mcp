@@ -13,7 +13,12 @@ const md = [
   ...about.lines.map((l) => `${l}\n`),
   ...rest.flatMap((s) => [
     `## ${s.title}`, '',
-    ...s.lines.map((l) => (/^\d\./.test(l) ? l : `${l}\n`)),
+    ...s.lines.flatMap((l, i) => [
+      /^\d\./.test(l) ? l : `${l}\n`,
+      ...(s.tool === 'what_escapebase44_moves' && i === 1 ? [
+        '[See the original Base44 shop, both ZIP tests and the new order after the move.](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/README.md)', '',
+      ] : []),
+    ]),
     ...(s.tool === 'what_escapebase44_moves' ? [
       'In our [password test with a published Base44 app](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md), a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The same password still worked.',
       '', '## What if someone signs up on Base44 while I check the new app?', '',

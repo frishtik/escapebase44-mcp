@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
+import { readFileSync } from 'node:fs';
 import { createInterface } from 'node:readline';
 import { allText, sections, sectionText, compareCosts, compareBills } from '../src/content.js';
 import pkg from '../package.json' with { type: 'json' };
@@ -57,6 +58,20 @@ const names = [
 assert.deepEqual(sections.map((s) => s.tool), names);
 const text = sections.map((s) => sectionText(s)).join('\n\n');
 assert.equal(allText(), text);
+const results = JSON.parse(readFileSync(new URL('../tests/base44-print-shop/results.json', import.meta.url), 'utf8'));
+const { codeExportBeforeAndAfterOrders: zip, afterRestart, testOrderDetails } = results;
+assert.match(text, /reverse-engineered that backend/);
+assert.equal(zip.identicalFileContents, zip.filesBefore);
+assert.equal(zip.identicalFileContents, zip.filesAfter);
+assert.ok(text.includes(`All ${zip.identicalFileContents} files were identical`));
+assert.ok(text.includes(`ordered ${testOrderDetails[afterRestart.newDatabaseOrder].postcards} more postcards`));
+assert.equal(afterRestart.customerOrders.length, 3);
+assert.equal(afterRestart.customerOrders.filter((id) => testOrderDetails[id].filename).length, 2);
+assert.equal(results.deletedOriginal.home, 404);
+assert.equal(results.deletedOriginal.api, 404);
+assert.ok(results.serverRestart.verified);
+assert.equal(results.attachments['original.png'].sha256, results.attachments['moved.png'].sha256);
+
 const cli = execFileSync(process.execPath, [pkg.bin.escapebase44], { encoding: 'utf8' });
 assert.ok(cli.startsWith(text + '\n\nCommands:'));
 console.log('Cost comparisons and CLI text passed');
