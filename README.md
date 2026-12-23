@@ -44,6 +44,10 @@ See [which files came through in the six exports](https://github.com/frishtik/es
 
 In our [test with 5,100 orders](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-reports/README.md), one Base44 report returned 5,100 rows but missed 53 orders and counted 53 others twice. We checked every order on Base44 and on a local copy made with EscapeBase44. The CSV shows how often each order appeared when we repeated the test.
 
+## Can I connect directly to my database?
+
+EscapeBase44 moves your records to MongoDB on your own server or in your own Atlas account. We [tested a separate reporting login](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/direct-access.md) on a local copy of the print shop’s four jobs. We stopped the app and connected straight to MongoDB. The report told the person buying paper how many sheets the shop needed. That login couldn’t open a single order.
+
 ## How much does EscapeBase44 cost?
 
 EscapeBase44 charges a one-time migration fee per app. There is no EscapeBase44 subscription. Sign in with Base44 and select the app to see its price before paying anything.

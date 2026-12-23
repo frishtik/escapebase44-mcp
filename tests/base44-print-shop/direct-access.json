@@ -1,0 +1,426 @@
+{
+  "subject": "Direct reporting against a local replay of the EscapeBase44 print shop example",
+  "date": "2026-12-24",
+  "cards_per_sheet": 8,
+  "scope": "Fictional records in a local test, a separately configured read-only report, and application calls through the Base44 JavaScript SDK. No live customer data or second cloud migration.",
+  "software": {
+    "database": "MongoDB 7.0.50 with authentication",
+    "database_client": "PyMongo 4.17.0",
+    "sdk": "0.8.70",
+    "file_server": "Caddy 2.11.9"
+  },
+  "runs": [
+    [
+      {
+        "at": "2026-12-24T01:47:30.784+02:00",
+        "event": "Separate reporting connection",
+        "server": "7.0.50",
+        "empty": true,
+        "unauthenticated": "denied"
+      },
+      {
+        "at": "2026-12-24T01:47:35.258+02:00",
+        "event": "Signed into app",
+        "account": "shop",
+        "records": [
+          {
+            "ref": "PD-900",
+            "count": 25,
+            "matched_pdf": false
+          }
+        ],
+        "orders": 1,
+        "cards": 25,
+        "sheets": 4
+      },
+      {
+        "at": "2026-12-24T01:47:35.538+02:00",
+        "event": "Signed into app",
+        "account": "buyer",
+        "records": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "matched_pdf": true
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "matched_pdf": false
+          }
+        ],
+        "orders": 2,
+        "cards": 126,
+        "sheets": 16
+      },
+      {
+        "at": "2026-12-24T01:47:35.542+02:00",
+        "event": "Before new order",
+        "orders": 3,
+        "cards": 151,
+        "sheets": 20,
+        "pooled_control": 19,
+        "returned_fields": [
+          "cards",
+          "orders",
+          "sheets"
+        ],
+        "authorization": {
+          "read_orders": "denied",
+          "read_accounts": "denied",
+          "read_user_secrets": "denied",
+          "insert_order": "denied",
+          "update_order": "denied",
+          "delete_order": "denied"
+        }
+      },
+      {
+        "at": "2026-12-24T01:47:35.542+02:00",
+        "event": "Separate CSV snapshot",
+        "orders": 3,
+        "cards": 151,
+        "sheets": 20,
+        "sha256": "663d3b53bf517c1465857561ed007c0f73efb4317f6eb655e356a07f30cf8816"
+      },
+      {
+        "at": "2026-12-24T01:47:35.837+02:00",
+        "event": "Signed into app",
+        "account": "buyer",
+        "records": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "matched_pdf": true
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "matched_pdf": false
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "matched_pdf": true
+          }
+        ],
+        "orders": 3,
+        "cards": 241,
+        "sheets": 31
+      },
+      {
+        "at": "2026-12-24T01:47:35.840+02:00",
+        "event": "After new order",
+        "orders": 4,
+        "cards": 266,
+        "sheets": 35,
+        "pooled_control": 34,
+        "returned_fields": [
+          "cards",
+          "orders",
+          "sheets"
+        ],
+        "authorization": {
+          "read_orders": "denied",
+          "read_accounts": "denied",
+          "read_user_secrets": "denied",
+          "insert_order": "denied",
+          "update_order": "denied",
+          "delete_order": "denied"
+        }
+      },
+      {
+        "at": "2026-12-24T01:47:36.025+02:00",
+        "event": "Same CSV reopened after the new order",
+        "orders": 3,
+        "cards": 151,
+        "sheets": 20,
+        "sha256": "663d3b53bf517c1465857561ed007c0f73efb4317f6eb655e356a07f30cf8816"
+      },
+      {
+        "at": "2026-12-24T01:47:36.031+02:00",
+        "event": "Application stopped",
+        "orders": 4,
+        "cards": 266,
+        "sheets": 35,
+        "pooled_control": 34,
+        "returned_fields": [
+          "cards",
+          "orders",
+          "sheets"
+        ],
+        "authorization": {
+          "read_orders": "denied",
+          "read_accounts": "denied",
+          "read_user_secrets": "denied",
+          "insert_order": "denied",
+          "update_order": "denied",
+          "delete_order": "denied"
+        }
+      },
+      {
+        "at": "2026-12-24T01:47:38.073+02:00",
+        "event": "Signed into app",
+        "account": "buyer",
+        "records": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "matched_pdf": true
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "matched_pdf": false
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "matched_pdf": true
+          }
+        ],
+        "orders": 3,
+        "cards": 241,
+        "sheets": 31
+      },
+      {
+        "at": "2026-12-24T01:47:38.080+02:00",
+        "event": "Application restarted",
+        "orders": 4,
+        "cards": 266,
+        "sheets": 35,
+        "pooled_control": 34,
+        "returned_fields": [
+          "cards",
+          "orders",
+          "sheets"
+        ],
+        "authorization": {
+          "read_orders": "denied",
+          "read_accounts": "denied",
+          "read_user_secrets": "denied",
+          "insert_order": "denied",
+          "update_order": "denied",
+          "delete_order": "denied"
+        }
+      },
+      {
+        "at": "2026-12-24T01:47:38.081+02:00",
+        "event": "Order PDFs match on server",
+        "sha256": [
+          "0f0126a691a5a0f6033cd5ecf2eb80b269a4f91b9a6cf5a56396ad8a82656937",
+          "27bc0a30ba55aaf9b105ff08bcfac5a5d9a0a52ad9320a066326236ef963dd1d"
+        ]
+      },
+      {
+        "at": "2026-12-24T01:47:38.606+02:00",
+        "event": "Disposable app and database stopped"
+      }
+    ],
+    [
+      {
+        "at": "2026-12-24T01:47:39.783+02:00",
+        "event": "Separate reporting connection",
+        "server": "7.0.50",
+        "empty": true,
+        "unauthenticated": "denied"
+      },
+      {
+        "at": "2026-12-24T01:47:43.943+02:00",
+        "event": "Signed into app",
+        "account": "shop",
+        "records": [
+          {
+            "ref": "PD-900",
+            "count": 25,
+            "matched_pdf": false
+          }
+        ],
+        "orders": 1,
+        "cards": 25,
+        "sheets": 4
+      },
+      {
+        "at": "2026-12-24T01:47:44.214+02:00",
+        "event": "Signed into app",
+        "account": "buyer",
+        "records": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "matched_pdf": true
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "matched_pdf": false
+          }
+        ],
+        "orders": 2,
+        "cards": 126,
+        "sheets": 16
+      },
+      {
+        "at": "2026-12-24T01:47:44.217+02:00",
+        "event": "Before new order",
+        "orders": 3,
+        "cards": 151,
+        "sheets": 20,
+        "pooled_control": 19,
+        "returned_fields": [
+          "cards",
+          "orders",
+          "sheets"
+        ],
+        "authorization": {
+          "read_orders": "denied",
+          "read_accounts": "denied",
+          "read_user_secrets": "denied",
+          "insert_order": "denied",
+          "update_order": "denied",
+          "delete_order": "denied"
+        }
+      },
+      {
+        "at": "2026-12-24T01:47:44.217+02:00",
+        "event": "Separate CSV snapshot",
+        "orders": 3,
+        "cards": 151,
+        "sheets": 20,
+        "sha256": "663d3b53bf517c1465857561ed007c0f73efb4317f6eb655e356a07f30cf8816"
+      },
+      {
+        "at": "2026-12-24T01:47:44.507+02:00",
+        "event": "Signed into app",
+        "account": "buyer",
+        "records": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "matched_pdf": true
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "matched_pdf": false
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "matched_pdf": true
+          }
+        ],
+        "orders": 3,
+        "cards": 241,
+        "sheets": 31
+      },
+      {
+        "at": "2026-12-24T01:47:44.510+02:00",
+        "event": "After new order",
+        "orders": 4,
+        "cards": 266,
+        "sheets": 35,
+        "pooled_control": 34,
+        "returned_fields": [
+          "cards",
+          "orders",
+          "sheets"
+        ],
+        "authorization": {
+          "read_orders": "denied",
+          "read_accounts": "denied",
+          "read_user_secrets": "denied",
+          "insert_order": "denied",
+          "update_order": "denied",
+          "delete_order": "denied"
+        }
+      },
+      {
+        "at": "2026-12-24T01:47:44.708+02:00",
+        "event": "Same CSV reopened after the new order",
+        "orders": 3,
+        "cards": 151,
+        "sheets": 20,
+        "sha256": "663d3b53bf517c1465857561ed007c0f73efb4317f6eb655e356a07f30cf8816"
+      },
+      {
+        "at": "2026-12-24T01:47:44.722+02:00",
+        "event": "Application stopped",
+        "orders": 4,
+        "cards": 266,
+        "sheets": 35,
+        "pooled_control": 34,
+        "returned_fields": [
+          "cards",
+          "orders",
+          "sheets"
+        ],
+        "authorization": {
+          "read_orders": "denied",
+          "read_accounts": "denied",
+          "read_user_secrets": "denied",
+          "insert_order": "denied",
+          "update_order": "denied",
+          "delete_order": "denied"
+        }
+      },
+      {
+        "at": "2026-12-24T01:47:46.773+02:00",
+        "event": "Signed into app",
+        "account": "buyer",
+        "records": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "matched_pdf": true
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "matched_pdf": false
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "matched_pdf": true
+          }
+        ],
+        "orders": 3,
+        "cards": 241,
+        "sheets": 31
+      },
+      {
+        "at": "2026-12-24T01:47:46.779+02:00",
+        "event": "Application restarted",
+        "orders": 4,
+        "cards": 266,
+        "sheets": 35,
+        "pooled_control": 34,
+        "returned_fields": [
+          "cards",
+          "orders",
+          "sheets"
+        ],
+        "authorization": {
+          "read_orders": "denied",
+          "read_accounts": "denied",
+          "read_user_secrets": "denied",
+          "insert_order": "denied",
+          "update_order": "denied",
+          "delete_order": "denied"
+        }
+      },
+      {
+        "at": "2026-12-24T01:47:46.780+02:00",
+        "event": "Order PDFs match on server",
+        "sha256": [
+          "0f0126a691a5a0f6033cd5ecf2eb80b269a4f91b9a6cf5a56396ad8a82656937",
+          "27bc0a30ba55aaf9b105ff08bcfac5a5d9a0a52ad9320a066326236ef963dd1d"
+        ]
+      },
+      {
+        "at": "2026-12-24T01:47:47.314+02:00",
+        "event": "Disposable app and database stopped"
+      }
+    ]
+  ]
+}

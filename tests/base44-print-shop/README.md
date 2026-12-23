@@ -36,6 +36,8 @@ The customer signed in again, opened Saturday's artwork and placed a new order f
 
 All three slips worked. The two PDFs came from the new server and matched the uploads byte for byte. The owner had a separate order for 25 postcards. It was in the new database too. It never appeared in the customer's list.
 
+[How much paper did the shop need?](./direct-access.md) We ran a separate database test with those four jobs. The customer needed 31 sheets. The shop needed 35. We could check the total directly in MongoDB with the application server turned off.
+
 ## What we tested
 
 On December 23, 2026 we used a full-stack Base44 app with TanStack Start. We used Base44's [code export](https://docs.base44.com/documentation/building-your-app/developer-tools#exporting-your-code) and [local and remote development modes](https://docs.base44.com/developers/references/cli/commands/dev). The local mode gives you a test backend. Remote mode uses your live Base44 backend.
