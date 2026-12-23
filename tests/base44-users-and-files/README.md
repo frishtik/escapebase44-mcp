@@ -47,8 +47,12 @@ We tested two more apps of ours.
 - **A record with a photo.** We reset the administrator's password on the copy. The administrator signed in and opened the original record. The photo loaded from a new address and every byte matched the old one. A second record saved on the copy survived a restart. Base44 still held one record. We deliberately included files whose names the app builds at runtime. The folder for those files still pointed to Base44. If your app constructs file links, check those separately.
 - **A file manager.** We compared four public uploads before and after the move, **11,295,585 bytes** in total. All four matched byte for byte. We registered a member on the copy, attached one of those files to a new record and opened it. Then we uploaded a new text file. We restarted the backend, signed in again and opened both. We also tried signing in on the original, unpublished Base44 file manager. It accepted registration but refused sign-in. Only the published notes app above tested keeping a password.
 
-## What this covers
+## What if someone signs up after the move?
 
-These are our own tests with synthetic data. We used the Base44 JavaScript SDK 0.8.70 for the member and upload tests, the EscapeBase44 migration and backend code, a local MongoDB database and a local S3 emulator. We checked the backend through the app's API. Password reset messages went to a local test outbox. These checks cover email and password sign-in and public files. We didn't test cloud deployment, social sign-in or private files.
+We tried this on a [live migration with 3,000 test records](./late-signup.md). A member signed up on the old site after the new one went live. We ran EscapeBase44's final data transfer. The member signed in on the new site with the same password and opened the record they'd just saved on Base44.
+
+## What the local tests cover
+
+The notes, photos and file manager tests above used synthetic data. We used the Base44 JavaScript SDK 0.8.70 for the member and upload tests, the EscapeBase44 migration and backend code, a local MongoDB database and a local S3 emulator. We checked the backend through the app's API. Password reset messages went to a local test outbox. These checks cover email and password sign-in and public files. The Vercel test was separate. We didn't test social sign-in or private files.
 
 [Read the December 21 results](./results.json) · [Base44's documentation on app authentication](https://docs.base44.com/developers/references/sdk/docs/interfaces/auth)

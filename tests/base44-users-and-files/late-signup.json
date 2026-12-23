@@ -1,0 +1,108 @@
+{
+  "testedBy": "EscapeBase44",
+  "date": "2026-12-23",
+  "app": "One published Base44 test app with synthetic data",
+  "destination": {
+    "hosting": "Vercel",
+    "database": "MongoDB Atlas",
+    "fileStorage": "Amazon S3"
+  },
+  "test": "Standard online migration. We kept both apps available and paused writes for the final transfer. The cloud deployment and the transfer ran live. We used our development wizard with a zero-dollar test order.",
+  "memberClient": "Base44 JavaScript SDK 0.8.70, new client for each sign-in",
+  "rowCheck": "We compared each record ID, author ID, number and text value. Data row counts exclude the user table.",
+  "observations": [
+    {
+      "observed": "2026-12-23T00:23:35.501Z",
+      "event": "When the new app went live",
+      "base44": {
+        "membersIncludingOwner": 1,
+        "dataRows": 3000
+      },
+      "migrated": {
+        "membersIncludingOwner": 1,
+        "dataRows": 3000
+      },
+      "originalRowsMatched": 3000
+    },
+    {
+      "observed": "2026-12-23T00:24:38.886Z",
+      "event": "New member and their first record on Base44",
+      "base44": {
+        "membersIncludingOwner": 2,
+        "dataRows": 3001
+      },
+      "migrated": {
+        "membersIncludingOwner": 1,
+        "dataRows": 3000
+      },
+      "originalRowsMatched": 3000
+    },
+    {
+      "observed": "2026-12-23T00:25:40.550Z",
+      "event": "After the final transfer",
+      "base44": {
+        "membersIncludingOwner": 2,
+        "dataRows": 3001
+      },
+      "migrated": {
+        "membersIncludingOwner": 2,
+        "dataRows": 3001
+      },
+      "originalRowsMatched": 3000
+    },
+    {
+      "observed": "2026-12-23T00:26:37.177Z",
+      "event": "Second record saved on the new app",
+      "base44": {
+        "membersIncludingOwner": 2,
+        "dataRows": 3001
+      },
+      "migrated": {
+        "membersIncludingOwner": 2,
+        "dataRows": 3002
+      },
+      "originalRowsMatched": 3000
+    },
+    {
+      "observed": "2026-12-23T00:27:42.022Z",
+      "event": "Test membership and first record removed on Base44",
+      "base44": {
+        "membersIncludingOwner": 1,
+        "dataRows": 3000
+      },
+      "migrated": {
+        "membersIncludingOwner": 2,
+        "dataRows": 3002
+      },
+      "originalRowsMatched": 3000
+    }
+  ],
+  "finalTransfer": {
+    "requests": 1,
+    "added": 2,
+    "updated": 0,
+    "skipped": 0,
+    "files": 0,
+    "breakdown": [
+      "One regular member",
+      "One data record by that member"
+    ]
+  },
+  "freshLoginsToNewApp": [
+    {
+      "when": "After final transfer",
+      "originalPasswordWorked": true,
+      "sameAccountAndRole": true,
+      "firstRecordIdAuthorAndValuesMatched": true,
+      "recordsByMemberAfterNewSave": 2
+    },
+    {
+      "when": "After removing the original membership on Base44",
+      "originalPasswordWorked": true,
+      "sameAccountAndRole": true,
+      "bothRecordIdsAuthorsAndValuesMatched": true,
+      "recordsByMember": 2
+    }
+  ],
+  "scope": "One new email and password account, one new record during the move. No test of conflicting edits, late file uploads, social login or HIPAA migrations in this run."
+}

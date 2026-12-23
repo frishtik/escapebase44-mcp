@@ -12,7 +12,11 @@ const md = [
   ...rest.flatMap((s) => [
     `## ${s.title}`, '',
     ...s.lines.map((l) => (/^\d\./.test(l) ? l : `${l}\n`)),
-    ...(s.tool === 'what_escapebase44_moves' ? ['In our [password test with a published Base44 app](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md), a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The same password still worked.'] : []),
+    ...(s.tool === 'what_escapebase44_moves' ? [
+      'In our [password test with a published Base44 app](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md), a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The same password still worked.',
+      '', '## What if someone signs up on Base44 while I check the new app?', '',
+      "We tried it with a [live migration to Vercel and MongoDB Atlas](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/late-signup.md). Our new member saved a record on Base44 after the copy went live. EscapeBase44's final transfer brought over the account and the record. The member signed in with the same password. All 3,000 earlier records matched too.",
+    ] : []),
     ...(s.tool === 'base44_export_vs_migration' ? [
       'In our [test with 5,100 orders](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-reports/README.md), one Base44 report returned 5,100 rows but missed 53 orders and counted 53 others twice. We checked every order on Base44 and on a local copy made with EscapeBase44. The CSV shows how often each order appeared when we repeated the test.',
     ] : []),
