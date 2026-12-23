@@ -8,6 +8,8 @@ We downloaded the ZIP of a Base44 print shop before it had a single order. We do
 
 We build EscapeBase44. We ran the exported code both ways Base44 supports for development. Then we used EscapeBase44 to move the same shop to our own server. **We deleted the original Base44 app and took another order.**
 
+We also [connected a second shop to Base44’s own GitHub sync](./github-sync.md). Two edits to the print calculation showed up in GitHub. Both orders stayed on Base44.
+
 ## Where did the order go?
 
 Our test customer ordered 70 postcards and uploaded [Saturday's artwork](./saturday.pdf). Eight postcards fit on a sheet. Our app looked up the order and showed a job slip for nine sheets, with two spots left over.

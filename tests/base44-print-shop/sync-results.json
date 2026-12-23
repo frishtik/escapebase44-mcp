@@ -1,0 +1,148 @@
+{
+  "test": "Base44 GitHub sync and ZIP export",
+  "date": "2026-12-24",
+  "operator": "EscapeBase44",
+  "environment": "Base44 Builder, TanStack Start, unpublished app preview, native two-way sync, private GitHub repository",
+  "synthetic_orders": [
+    {
+      "order": "PD-715",
+      "postcards": 115,
+      "saved": "2026-12-24T00:56:43+02:00",
+      "job_slips_in_sequence": [
+        {
+          "cards_per_sheet": 8,
+          "sheets": 15,
+          "unused_spots": 5
+        },
+        {
+          "cards_per_sheet": 10,
+          "sheets": 12,
+          "unused_spots": 5
+        },
+        {
+          "cards_per_sheet": 8,
+          "sheets": 15,
+          "unused_spots": 5
+        }
+      ]
+    },
+    {
+      "order": "PD-716",
+      "postcards": 61,
+      "saved": "2026-12-24T01:02:35+02:00",
+      "job_slips_in_sequence": [
+        {
+          "cards_per_sheet": 10,
+          "sheets": 7,
+          "unused_spots": 9
+        },
+        {
+          "cards_per_sheet": 8,
+          "sheets": 8,
+          "unused_spots": 3
+        }
+      ]
+    }
+  ],
+  "github_history": [
+    {
+      "revision": "original",
+      "commit_time": "2026-12-24T00:48:08+02:00",
+      "paths_changed_from_previous": null,
+      "files": 114,
+      "bytes": 682576,
+      "manifest_sha256": "3ab7f57de3a5e94af065c3f30ca8bc5d0f0ba625d7b6a29c39c7160dde18ac55"
+    },
+    {
+      "revision": "dependencies",
+      "commit_time": "2026-12-24T00:58:52+02:00",
+      "paths_changed_from_previous": [
+        "package-lock.json",
+        "package.json"
+      ],
+      "files": 114,
+      "bytes": 682578,
+      "manifest_sha256": "901f647c04fe4f08c7344eb50c180514ebac7008c920f45cc74bf5cfc46f857d"
+    },
+    {
+      "revision": "ten_per_sheet",
+      "commit_time": "2026-12-24T00:59:10+02:00",
+      "paths_changed_from_previous": [
+        "src/lib/server-fns.js"
+      ],
+      "files": 114,
+      "bytes": 682579,
+      "manifest_sha256": "0497174d0a1bd55c846e5a16dbaba535907e7f9e6964c3e23518bfa7ff035941"
+    },
+    {
+      "revision": "eight_again",
+      "commit_time": "2026-12-24T01:03:27+02:00",
+      "paths_changed_from_previous": [
+        "src/lib/server-fns.js"
+      ],
+      "files": 114,
+      "bytes": 682578,
+      "manifest_sha256": "901f647c04fe4f08c7344eb50c180514ebac7008c920f45cc74bf5cfc46f857d"
+    }
+  ],
+  "snapshots": [
+    {
+      "github_read": "2026-12-24T00:54:55+02:00",
+      "orders": 0,
+      "revision": "original",
+      "base44_zip_files": 114,
+      "github_files": 114,
+      "identical_files": 114,
+      "base44_zip_manifest_sha256": "3ab7f57de3a5e94af065c3f30ca8bc5d0f0ba625d7b6a29c39c7160dde18ac55"
+    },
+    {
+      "github_read": "2026-12-24T00:57:51+02:00",
+      "orders": 1,
+      "revision": "original",
+      "base44_zip_files": 114,
+      "github_files": 114,
+      "identical_files": 114,
+      "base44_zip_manifest_sha256": "3ab7f57de3a5e94af065c3f30ca8bc5d0f0ba625d7b6a29c39c7160dde18ac55"
+    },
+    {
+      "github_read": "2026-12-24T00:59:44+02:00",
+      "orders": 1,
+      "revision": "ten_per_sheet",
+      "base44_zip_files": 114,
+      "github_files": 114,
+      "identical_files": 114,
+      "base44_zip_manifest_sha256": "0497174d0a1bd55c846e5a16dbaba535907e7f9e6964c3e23518bfa7ff035941"
+    },
+    {
+      "github_read": "2026-12-24T01:03:23+02:00",
+      "orders": 2,
+      "revision": "ten_per_sheet",
+      "base44_zip_files": 114,
+      "github_files": 114,
+      "identical_files": 114,
+      "base44_zip_manifest_sha256": "0497174d0a1bd55c846e5a16dbaba535907e7f9e6964c3e23518bfa7ff035941"
+    },
+    {
+      "github_read": "2026-12-24T01:03:48+02:00",
+      "orders": 2,
+      "revision": "eight_again",
+      "base44_zip_files": 114,
+      "github_files": 114,
+      "identical_files": 114,
+      "base44_zip_manifest_sha256": "901f647c04fe4f08c7344eb50c180514ebac7008c920f45cc74bf5cfc46f857d"
+    },
+    {
+      "github_read": "2026-12-24T01:07:56+02:00",
+      "orders": 2,
+      "revision": "eight_again",
+      "base44_zip_files": 114,
+      "github_files": 114,
+      "identical_files": 114,
+      "base44_zip_manifest_sha256": "901f647c04fe4f08c7344eb50c180514ebac7008c920f45cc74bf5cfc46f857d"
+    }
+  ],
+  "files_with_either_order_reference": 0,
+  "files_with_either_record_id": 0,
+  "original_app_removed": true,
+  "github_files_after_disconnect_and_app_removal": 114
+}

@@ -34,7 +34,7 @@ We exported our print shop twice, first empty and then with three orders and a c
 
 If a migration service puts your site on a new host, check where the next order lands. If Base44 still saves it, you're still on Base44. With EscapeBase44 your existing code uses the replacement backend on your server and saves the order to your database.
 
-A GitHub sync gives you the code. You can also download a CSV for each table. Neither gives you the server that runs your app.
+[What about Base44’s own GitHub sync?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/github-sync.md) We tried it on a second shop. Changing the number of postcards per sheet changed the print function on GitHub. Taking two orders changed zero files. Both orders stayed on Base44.
 
 We checked six Base44 ZIPs at EscapeBase44. All 13 agents' names and instructions matched the originals. One ZIP had ten connector files, even though Base44 listed two connections as expired. None of the six included the usual login settings file.
 
