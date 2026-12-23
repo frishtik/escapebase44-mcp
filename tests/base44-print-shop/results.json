@@ -1,0 +1,149 @@
+{
+  "test": "Print Desk, a test print shop built by EscapeBase44",
+  "day": "2026-12-23",
+  "codeExportBeforeAndAfterOrders": {
+    "filesBefore": 114,
+    "filesAfter": 114,
+    "identicalFileContents": 114,
+    "liveOrders": 3,
+    "matchingOrderIdsInZip": 0,
+    "matchingPdfs": 0,
+    "matchingCustomerEmailAddresses": 0
+  },
+  "linkedProject": {
+    "framework": "TanStack Start",
+    "base44Cli": "0.3.16",
+    "node": "24.24.0",
+    "sdkVersionsTested": [
+      "0.8.70",
+      "0.8.71"
+    ],
+    "originalHostedSdk": "0.8.70",
+    "migrationLockfileSdk": "0.8.71"
+  },
+  "repository": {
+    "checksAgainstExportAtMigration": [
+      {
+        "path": "src/routes/index.jsx",
+        "matches": true
+      },
+      {
+        "path": "src/lib/server-fns.js",
+        "matches": true
+      },
+      {
+        "path": "src/lib/auth-middleware.js",
+        "matches": true
+      },
+      {
+        "path": "src/server.js",
+        "matches": true
+      },
+      {
+        "path": "base44/entities/PrintOrder.jsonc",
+        "matches": true
+      },
+      {
+        "path": "package.json",
+        "matches": false
+      },
+      {
+        "path": "package-lock.json",
+        "matches": true
+      }
+    ],
+    "replacementBackendPythonFiles": 303
+  },
+  "databaseAtMigration": {
+    "accounts": 2,
+    "matchedRoles": 2,
+    "orders": 3,
+    "idsAndCreatorsMatched": 3,
+    "customerOrders": [
+      "PD-101",
+      "PD-103"
+    ],
+    "separateOwnerOrder": "PD-900"
+  },
+  "deletedOriginal": {
+    "at": "2026-12-23T09:37:04.698056+00:00",
+    "home": 404,
+    "api": 404
+  },
+  "serverRestart": {
+    "verified": true,
+    "confirmed": "2026-12-23T09:39:42.357Z",
+    "differentBootId": true
+  },
+  "afterRestart": {
+    "accounts": 2,
+    "orders": 4,
+    "customerOrders": [
+      "PD-104",
+      "PD-103",
+      "PD-101"
+    ],
+    "separateOwnerOrder": "PD-900",
+    "browserSessions": 6,
+    "newDatabaseOrder": "PD-104",
+    "originalServiceRequestsFromBrowser": 0
+  },
+  "testOrderDetails": {
+    "PD-101": {
+      "postcards": 70,
+      "filename": "saturday.pdf"
+    },
+    "PD-102": {
+      "postcards": 87
+    },
+    "PD-103": {
+      "postcards": 56
+    },
+    "PD-104": {
+      "postcards": 115,
+      "filename": "sunday.pdf"
+    },
+    "PD-105": {
+      "postcards": 122
+    }
+  },
+  "attachments": {
+    "original.png": {
+      "bytes": 45138,
+      "sha256": "220ce987db1a5e1b900d601f0faad317a7b7bf5544e632f3e98d9a2eae0699b7"
+    },
+    "empty.png": {
+      "bytes": 28913,
+      "sha256": "01394531a2d62dbd123243e197697cd671226f09ce17ce8a936be2e27680271c"
+    },
+    "remote.png": {
+      "bytes": 39629,
+      "sha256": "7df5646e51ffd13be4dc24343a858ba54cc7e561398c5e2808962b6b69466a21"
+    },
+    "moved.png": {
+      "bytes": 45138,
+      "sha256": "220ce987db1a5e1b900d601f0faad317a7b7bf5544e632f3e98d9a2eae0699b7"
+    },
+    "new-order.png": {
+      "bytes": 50261,
+      "sha256": "d34b734627fad9771a35a81a9e1c75551f91ab07219edeb79696008cd9bc56f2"
+    },
+    "phone.png": {
+      "bytes": 61482,
+      "sha256": "1f22249ef7f5299eae5677e4dc56dc22d85b1cf62b4c8bfd0c733bea8949444d"
+    },
+    "saturday.pdf": {
+      "bytes": 2040,
+      "sha256": "0f0126a691a5a0f6033cd5ecf2eb80b269a4f91b9a6cf5a56396ad8a82656937"
+    },
+    "sunday.pdf": {
+      "bytes": 2031,
+      "sha256": "27bc0a30ba55aaf9b105ff08bcfac5a5d9a0a52ad9320a066326236ef963dd1d"
+    }
+  },
+  "limits": [
+    "These were test orders. No real payments or print jobs.",
+    "The customer signed in to the migrated app before the original was deleted.",
+    "The browser checks count requests from pages. They cannot measure all network activity on the server."
+  ]
+}

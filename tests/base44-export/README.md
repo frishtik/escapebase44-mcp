@@ -27,6 +27,12 @@ Base44 documents a [login settings file](https://docs.base44.com/developers/back
 
 We tested an actual move separately. [A member signed up on the original site after the copy went live](../base44-users-and-files/late-signup.md). After EscapeBase44 brought over the last changes, that member signed in on the new site with the same password and opened the record they had saved on Base44.
 
+## What if my ZIP has a server file?
+
+We exported a full-stack print shop before and after it took orders. Every file matched, including `server.js`. When we ran the ZIP in remote mode, an order we placed on our laptop turned up on Base44.
+
+[See what happened when we migrated the shop with EscapeBase44 and deleted the original app.](../base44-print-shop/README.md)
+
 ## How we checked the files
 
 We used Base44's [source export](https://docs.base44.com/api-reference/export-app-source-code) for the main branch of each app. We compared the files with the [saved agents](https://docs.base44.com/api-reference/list-agents), [table definitions](https://docs.base44.com/api-reference/list-entity-schemas) and [app settings](https://docs.base44.com/api-reference/get-app). We compared the agent instructions character for character. For the tables, we compared the names of the fields. We didn't compare field types or permissions.
