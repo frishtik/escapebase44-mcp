@@ -70,9 +70,9 @@ EscapeBase44 includes a mobile wrapper and tools to build for the Apple App Stor
 
 ## Where does a Base44 clinic app send an intake PDF?
 
-We ran the same intake form on the backend EscapeBase44 supplies. In our local test the form still called Knack. The PDF went to our test storage. With the HIPAA option, the reminder opened on the app's server.
+We [moved a Base44 patient portal to AWS](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/aws/README.md) with EscapeBase44's HIPAA option. We booked the first visit on Base44 and the second after we deleted the original app. Both intake forms opened from our own S3 bucket. The booking screen and reminder function matched the original code byte for byte.
 
-See [the clinic app test and fillable HIPAA worksheet](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md), including what reached the inbox under each EscapeBase44 mail setting.
+What if you leave the app on Base44 and use a separate database? Our [Knack test and fillable HIPAA worksheet](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md) show why you need to check the upload and the reminder separately. Both tests used fictional records.
 
 ## How do I move a Base44 app?
 

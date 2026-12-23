@@ -4,6 +4,8 @@
 
 We build EscapeBase44. We ran this test on our own Base44 prototype with made-up records.
 
+Want to keep the whole portal and run it on AWS? We [moved a second app with EscapeBase44](./aws/README.md), deleted the original on Base44 and booked another appointment. The same account could see both visits and open both private PDFs. We checked what Amazon SES actually delivered to the inbox.
+
 [Download the two-page test and fillable worksheet](https://raw.githubusercontent.com/frishtik/escapebase44-mcp/master/tests/base44-hipaa/clinic-review.pdf) · [See all 12 local runs and the delivery checks](./results.json)
 
 ## Where the form and the PDF went
@@ -53,7 +55,7 @@ Opening the link in a fresh browser showed a notice. We could read the reminder 
 
 We restarted the server. The original message link still worked and the PDF matched the original again.
 
-[All six runs](./connected.json) used a made-up patient, a local server and database, a test inbox and simulated Knack and S3 services. We ran each setting in Chromium, Firefox and WebKit. We checked the bytes the preview opened, without testing how each browser displays a PDF. We didn't migrate a live clinic, test Knack Health, deploy to a cloud account or send real email.
+[All six runs in this Knack test](./connected.json) used a made-up patient, a local server and database, a test inbox and simulated Knack and S3 services. We ran each setting in Chromium, Firefox and WebKit. We checked the bytes the preview opened, without testing how each browser displays a PDF. We didn't migrate a live clinic or test Knack Health. The [AWS deployment and email delivery results](./aws/README.md) are from the second app.
 
 ## Before you use real records
 

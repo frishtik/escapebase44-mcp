@@ -1,0 +1,15 @@
+Started UTC,Portal,Browser engine,Viewport,Action,Visits before,Visits after reload,PDFs matched byte for byte,File service
+2026-12-23T13:02:01.632Z,Base44,chromium,920x880,Open list,,,,
+2026-12-23T13:02:16.168Z,Base44,chromium,920x880,Book and attach PDF,,V-108,V-108,Base44
+2026-12-23T13:03:58.586Z,Base44,chromium,920x880,Send reminder,V-108,V-108,V-108,Base44
+2026-12-23T13:03:59.014Z,Base44,webkit,375x548,Reopen visits and check files,V-108,V-108,V-108,Base44
+2026-12-23T13:04:19.533Z,Base44,firefox,375x548,Reopen visits and check files,V-108,V-108,V-108,Base44
+2026-12-23T13:20:15.141Z,AWS,chromium,920x880,Reopen visits and check files,V-108,V-108,V-108,Amazon S3
+2026-12-23T13:23:04.865Z,AWS only,chromium,920x880,Book and attach PDF,V-108,V-108 V-109,V-108 V-109,Amazon S3
+2026-12-23T13:23:38.942Z,AWS only,chromium,920x880,Send reminder,V-108 V-109,V-108 V-109,V-108 V-109,Amazon S3
+2026-12-23T13:29:06.297Z,AWS only,webkit,920x880,Reopen visits and check files,V-108 V-109,V-108 V-109,V-108 V-109,Amazon S3
+2026-12-23T13:29:06.298Z,AWS only,firefox,920x880,Reopen visits and check files,V-108 V-109,V-108 V-109,V-108 V-109,Amazon S3
+2026-12-23T13:29:06.329Z,AWS only,chromium,920x880,Reopen visits and check files,V-108 V-109,V-108 V-109,V-108 V-109,Amazon S3
+2026-12-23T13:29:15.949Z,AWS only,webkit,375x548,Reopen visits and check files,V-108 V-109,V-108 V-109,V-108 V-109,Amazon S3
+2026-12-23T13:29:15.998Z,AWS only,chromium,375x548,Reopen visits and check files,V-108 V-109,V-108 V-109,V-108 V-109,Amazon S3
+2026-12-23T13:29:18.394Z,AWS only,firefox,375x548,Reopen visits and check files,V-108 V-109,V-108 V-109,V-108 V-109,Amazon S3

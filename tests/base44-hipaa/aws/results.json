@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-23",
+  "author": "EscapeBase44",
+  "test": "Base44 full-stack patient portal, invented visits and forms, no PHI",
+  "deployment": "EscapeBase44 HIPAA option, Amazon EC2, MongoDB, Amazon S3 and Amazon SES",
+  "export": {
+    "files": 114,
+    "filesChangedAfterBooking": 0,
+    "visitRecordsIncluded": false,
+    "uploadedPDFIncluded": false,
+    "sdkBefore": "0.8.70",
+    "sdkAtMigration": "0.8.71"
+  },
+  "codeComparison": {
+    "comparedWith": "Base44 source at migration",
+    "matchedFiles": [
+      "src/routes/index.jsx",
+      "src/lib/server-fns.js",
+      "src/lib/auth-middleware.js",
+      "src/server.js",
+      "base44/entities/Visit.jsonc",
+      "package-lock.json"
+    ],
+    "packageJsonChanges": [
+      "scripts.dev",
+      "scripts.mobile:setup",
+      "scripts.mobile:ios",
+      "scripts.mobile:android",
+      "scripts.capacitor:copy:after"
+    ],
+    "replacementBackendPythonFiles": 307
+  },
+  "database": [
+    {
+      "at": "2026-12-23T13:18:52.026Z",
+      "accounts": 2,
+      "visits": 2,
+      "ownerVisits": 1,
+      "memberVisits": 1,
+      "storedReminders": 0,
+      "opened": 0
+    },
+    {
+      "at": "2026-12-23T13:20:21.221Z",
+      "accounts": 2,
+      "visits": 2,
+      "ownerVisits": 1,
+      "memberVisits": 1,
+      "storedReminders": 0,
+      "opened": 0
+    },
+    {
+      "at": "2026-12-23T13:23:38.562Z",
+      "accounts": 2,
+      "visits": 3,
+      "ownerVisits": 1,
+      "memberVisits": 2,
+      "storedReminders": 0,
+      "opened": 0
+    },
+    {
+      "at": "2026-12-23T13:23:55.335Z",
+      "accounts": 2,
+      "visits": 3,
+      "ownerVisits": 1,
+      "memberVisits": 2,
+      "storedReminders": 1,
+      "opened": 0
+    },
+    {
+      "at": "2026-12-23T13:27:52.888Z",
+      "accounts": 2,
+      "visits": 3,
+      "ownerVisits": 1,
+      "memberVisits": 2,
+      "storedReminders": 1,
+      "opened": 1
+    }
+  ],
+  "originalAfterDeletion": {
+    "at": "2026-12-23T13:22:53.260Z",
+    "appRecordStatus": 404,
+    "portalStatus": 404
+  },
+  "reminders": {
+    "before": {
+      "received": "2026-12-23T13:04:05.000Z",
+      "visit": "V-108",
+      "visitDetailsInInbox": true
+    },
+    "after": {
+      "received": "2026-12-23T13:23:45.000Z",
+      "visit": "V-109",
+      "includedAppName": true,
+      "includedRecipient": true,
+      "visitRefOrDateInEmail": false,
+      "messageOnServer": true,
+      "requiredSignInToReadLink": false,
+      "opened": "2026-12-23T13:27:42.819Z"
+    }
+  },
+  "pdfs": {
+    "V-108": {
+      "file": "V-108.pdf",
+      "bytes": 2042,
+      "sha256": "008617aeb06a0fddbdae619cd39d638e0768d801894d4abd2d5e8f1ecf4acce6",
+      "unsignedS3Status": 403
+    },
+    "V-109": {
+      "file": "V-109.pdf",
+      "bytes": 2045,
+      "sha256": "8821c42aebece293c23b8ea8bcec5b09d044913386ebab9abe66111f520f55ff",
+      "unsignedS3Status": 403
+    }
+  },
+  "screenshots": {
+    "before.png": {
+      "bytes": 43080,
+      "sha256": "16cc5be94a35edd13d3e289010c0f0e6120a29094331dfdb0830fc2a2b0ab8f7"
+    },
+    "moved.png": {
+      "bytes": 43080,
+      "sha256": "16cc5be94a35edd13d3e289010c0f0e6120a29094331dfdb0830fc2a2b0ab8f7"
+    },
+    "reminder.png": {
+      "bytes": 36638,
+      "sha256": "9c666183db81983d98ebf66bc4ed0f5d61f875d73f9f8508df9d890dc6f093dd"
+    },
+    "before-phone.png": {
+      "bytes": 48663,
+      "sha256": "a9acd825785cb310994aa8317212fac36bac45055a5c4f84afd8c6daecab2e15"
+    },
+    "after-phone.png": {
+      "bytes": 37800,
+      "sha256": "b4d992a481b93f26d5c07a11815142eea3cee70b603f6d4faf9e63f3f60524da"
+    }
+  },
+  "browserSessions": "appointments.csv",
+  "notes": [
+    "Visit times and file checks were fixed test inputs. We compared actual saved rows, signed downloads and the two messages delivered to our test inbox.",
+    "We checked the browser requests, not every outbound connection on the server. The portal had no external patient systems or AI features.",
+    "The test does not establish HIPAA compliance. We used no patient data. The original and the temporary cloud resources were removed."
+  ]
+}
