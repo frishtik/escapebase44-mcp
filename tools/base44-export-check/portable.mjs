@@ -49,7 +49,7 @@ const meta = [
 let html = await read("index.html");
 html = once(html, '<meta charset="utf-8">', '<meta charset="utf-8">\n  ' + meta);
 html = once(html, '<link rel="stylesheet" href="style.css">', '<style>' + css + '</style>');
-html = once(html, '<script defer src="page.js"></script>', "");
+html = once(html, '  <script defer src="page.js"></script>\n', "");
 for (const [name,type] of [["mark.png","image/png"],["folder.svg","image/svg+xml"],["receipt.svg","image/svg+xml"]]) {
   assert.ok(html.includes(name));
   html = html.replaceAll(name, await uri(name, type));
