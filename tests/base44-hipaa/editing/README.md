@@ -45,6 +45,8 @@ Both forms opened from the signed-in portal. S3 denied both unsigned requests. T
 
 [Base44 says it can’t sign a Business Associate Agreement](https://docs.base44.com/Community-and-support/Privacy-and-security#hipaa-and-health-data). EscapeBase44 doesn’t sign one either. Keep protected health information out of the prototype, the move and the AI editor. Before using the app with patients, review permissions, messages and integrations, complete the [risk analysis and required agreements](https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html) and check [AWS’s agreement](https://aws.amazon.com/compliance/hipaa-compliance/) and [eligible services](https://aws.amazon.com/compliance/hipaa-eligible-services-reference/). This test doesn’t establish compliance.
 
+[Can the app log tell me which form someone opened?](../audit/README.md) We ran a separate test with the same two fictional PDFs. We got the same link events each time, even when the reader opened neither form.
+
 ## Check the results
 
 We used a new TanStack Start portal for this test. We reused the two sample forms from [the previous day’s test](../aws/README.md). We compared the files with the original uploads byte for byte. The six checks after publishing covered Chromium, Firefox and WebKit, each at desktop and phone sizes.

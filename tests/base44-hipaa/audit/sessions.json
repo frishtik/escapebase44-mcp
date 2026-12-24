@@ -1,0 +1,102 @@
+{
+  "date": "2026-12-24",
+  "scope": "Local simulation with fictional appointments",
+  "reader": "pdftoppm version 26.08.0",
+  "sessions": [
+    {
+      "session": 1,
+      "appAuditRows": 12,
+      "linksIssued": [
+        "V-108",
+        "V-109"
+      ],
+      "storageReads": []
+    },
+    {
+      "session": 2,
+      "appAuditRows": 12,
+      "linksIssued": [
+        "V-108",
+        "V-109"
+      ],
+      "storageReads": [
+        {
+          "form": "V-108",
+          "bytes": 2042,
+          "sha256": "008617aeb06a0fddbdae619cd39d638e0768d801894d4abd2d5e8f1ecf4acce6",
+          "rendered": {
+            "referenceAndTimeMatched": true,
+            "grayscale320x216": "135909e8987aa149f3a36f92db1e742d0bcf3fdabc14ede8caac783378d90c45"
+          }
+        }
+      ]
+    },
+    {
+      "session": 3,
+      "appAuditRows": 12,
+      "linksIssued": [
+        "V-108",
+        "V-109"
+      ],
+      "storageReads": [
+        {
+          "form": "V-109",
+          "bytes": 2045,
+          "sha256": "8821c42aebece293c23b8ea8bcec5b09d044913386ebab9abe66111f520f55ff",
+          "rendered": {
+            "referenceAndTimeMatched": true,
+            "grayscale320x216": "eaef9ba5322e583bf6740ef3c1218e36b49f49a764a01f36a417e83d332e64d6"
+          }
+        }
+      ]
+    },
+    {
+      "session": 4,
+      "appAuditRows": 12,
+      "linksIssued": [
+        "V-108",
+        "V-109"
+      ],
+      "storageReads": [
+        {
+          "form": "V-108",
+          "bytes": 2042,
+          "sha256": "008617aeb06a0fddbdae619cd39d638e0768d801894d4abd2d5e8f1ecf4acce6"
+        },
+        {
+          "form": "V-109",
+          "bytes": 2045,
+          "sha256": "8821c42aebece293c23b8ea8bcec5b09d044913386ebab9abe66111f520f55ff"
+        }
+      ]
+    },
+    {
+      "session": 5,
+      "appAuditRows": 12,
+      "linksIssued": [
+        "V-108",
+        "V-109"
+      ],
+      "storageReads": [
+        {
+          "form": "V-108",
+          "bytes": 2042,
+          "sha256": "008617aeb06a0fddbdae619cd39d638e0768d801894d4abd2d5e8f1ecf4acce6",
+          "rendered": {
+            "referenceAndTimeMatched": true,
+            "grayscale320x216": "135909e8987aa149f3a36f92db1e742d0bcf3fdabc14ede8caac783378d90c45"
+          }
+        },
+        {
+          "form": "V-109",
+          "bytes": 2045,
+          "sha256": "8821c42aebece293c23b8ea8bcec5b09d044913386ebab9abe66111f520f55ff",
+          "rendered": {
+            "referenceAndTimeMatched": true,
+            "grayscale320x216": "eaef9ba5322e583bf6740ef3c1218e36b49f49a764a01f36a417e83d332e64d6"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -19,7 +19,7 @@ function guideSection(s) {
 }
 
 const md = [
-  '# EscapeBase44 pricing and Base44 migration', '',
+  '# EscapeBase44 pricing and Base44 migration guide', '',
   ...about.lines.map(line => line + '\n'),
   ...rest.flatMap(guideSection),
   '## Compare a migration quote with your monthly bill',
@@ -69,7 +69,7 @@ const md = [
   '',
   'Enter each bill in the month you pay it. Include any Base44 payments you keep making in `afterMoveCents`. Leave out bills already paid. The result for each month adds up what you would have spent by then. `moveCents` includes your quote once. Positive `savingsCents` means moving costs less through that month.',
   '',
-  '## Use this package',
+  '## How to use the guide',
   '',
   'The examples here are in the [GitHub source](https://github.com/frishtik/escapebase44-mcp) and the JSR package below. The npm 1.0.0 release has an earlier guide.', '',
   'With Node.js 24 installed, open the downloaded repository in a terminal. Install the dependencies and print the guide.', '',
@@ -96,11 +96,11 @@ const md = [
   '',
   'Base44 documents [what the code export includes](https://docs.base44.com/documentation/building-your-app/developer-tools#exporting-your-code) and [its policy on health data](https://docs.base44.com/Community-and-support/Privacy-and-security#hipaa-and-health-data). The US Department of Health and Human Services explains [HIPAA and cloud services](https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html).',
   '',
-  'MIT licensed.',
+  'This guide and calculator are MIT licensed. The paid service supplies the backend source in your own repository under a separate license.',
   '',
 ].join('\n');
 writeFileSync(new URL('../README.md', import.meta.url), md.replace(/\n{3,}/g, '\n\n'));
-const short = 'EscapeBase44 pricing, Base44 export and moving an app to hosting you own.';
+const short = 'Free guide and cost calculator for the paid EscapeBase44 migration service.';
 const write = (f, o) => writeFileSync(new URL('../' + f, import.meta.url), JSON.stringify(o, null, 2) + '\n');
 write('jsr.json', {
   name: '@escapebase44/base44-migration', version: pkg.version, license: 'MIT', exports: './src/content.js',
@@ -126,7 +126,7 @@ write('server.json', {
 writeFileSync(new URL('../skills/base44-migration/SKILL.md', import.meta.url), [
   '---',
   'name: base44-migration',
-  'description: An EscapeBase44 guide to migration pricing, code export, users, hosting and HIPAA. Use it for questions about moving an existing app off Base44.',
+  'description: A free guide to the paid EscapeBase44 service, code export, users, hosting and HIPAA. Use it for questions about moving an existing app off Base44.',
   '---',
   '',
   '# Base44 migration with EscapeBase44',

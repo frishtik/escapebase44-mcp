@@ -1,16 +1,20 @@
-# EscapeBase44 pricing and Base44 migration
+# EscapeBase44 pricing and Base44 migration guide
 
 EscapeBase44 moves your whole Base44 app to hosting you own for a one-time fee. You keep the app you built. You don't pay a developer to build it again.
 
 Base44's code export leaves out the backend that signs customers in, saves orders and decides who can see them. At EscapeBase44 we reverse-engineered that backend and built a replacement. You get its source code too.
 
-EscapeBase44 is independent of Base44. This guide and the cost comparison work offline. The migration itself runs at escapebase44.com.
+Your private GitHub repository gets the source code. Your customer accounts and records go into your MongoDB database. Uploads go into your own file storage.
+
+The free, open-source package on this page is a guide and cost calculator. All six MCP tools return instructions or test results. None signs in or moves an app. The paid migration runs at escapebase44.com. EscapeBase44 is independent of Base44.
 
 ## What moves with my Base44 app?
 
-Your screens, backend functions, database records, accounts, files, automations and integrations move with the app. Your private GitHub repository includes the code for your app and the server that runs it.
+Your private GitHub repository gets your app code, backend functions and the source for the replacement backend. The app runs on hosting you own. Your automations and integrations move with it.
 
-The hosting options depend on the app. They include Vercel, AWS, Google Cloud, Hetzner and your own server. Your app's files and database can live on your server or in separate storage and MongoDB accounts.
+Your orders and user accounts go into your MongoDB database. The customer's artwork goes into your file storage. When we took order PD-104 for 115 postcards after the move, we found the order in our database and the PDF on our server.
+
+The hosting options depend on the app. They include Vercel, AWS, Google Cloud, Hetzner and your own server. Your database and uploads can live on your server or in separate accounts.
 
 Your original app stays live on Base44 while you check the copy. Changes don't sync automatically. On eligible standard migrations, EscapeBase44 can bring over new signups and records once before you connect your domain. Finish uploads and pause work in both apps for that final transfer. Then switch everyone to the new app.
 
@@ -68,6 +72,10 @@ Yes. With EscapeBase44 the app's database runs on your own MongoDB server or in 
 
 We restored our print shop five ways. With just the database the customer saw all three of their orders, but both artwork links returned 404. With the matching files back in place, the same customer opened both PDFs and ordered 47 more postcards.
 
+### [How do I check that my Base44 app saved offline work?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-offline/README.md)
+
+Make the same entry twice on purpose and interrupt the first reply. In our local simulation we ended up with two records and the right stock balance even when the first withdrawal counted twice and the second went missing. Check each save by its own reference. This was a test of the checks, separate from the paid offline add-on.
+
 ## How much does EscapeBase44 cost?
 
 EscapeBase44 charges once to migrate the whole app, including the backend that runs it. Sign in with Base44 and select your app to see its price and a separate monthly hosting estimate. The quote is free.
@@ -104,7 +112,13 @@ Yes. With EscapeBase44's HIPAA option we moved our test portal to AWS, reset the
 
 Yes. In a separate portal we asked EscapeBase44's AI builder to add a video visit filter. The preview started with no visits. We gave it two February visits. We published the filter and it picked out the January video visit on AWS. Both original PDFs still opened. All the visits and forms in these tests were fictional.
 
+### [Can the app log tell me whether someone opened an intake form?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/audit/README.md)
+
+In five local simulations the app issued both links every time. The PDF reader opened neither, one or both forms. Even when the file store sent both PDFs, the downloads alone couldn't tell us whether the reader opened them.
+
 ## How do I move a Base44 app?
+
+This free tool only shows the steps. The quote is free. You pay EscapeBase44 once to move the app.
 
 1. Sign in with Base44 at escapebase44.com and choose the app.
 2. Check the one-time migration price and the monthly hosting estimate for that app.
@@ -118,7 +132,7 @@ Use whole cents in the same currency. Enter the part of your current monthly bil
 Run this in Deno. The calculation stays on your device.
 
 ```js
-import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.3.0";
+import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.3.1";
 
 function cents(label) {
   const input = prompt(label)?.trim();
@@ -144,7 +158,7 @@ Say the next year would cost $600 and your new hosting would cost $20 a month. C
 Those are example bills. Enter your own migration quote in cents when you run this example in Deno.
 
 ```js
-import { compareBills } from "jsr:@escapebase44/base44-migration@^1.3.0";
+import { compareBills } from "jsr:@escapebase44/base44-migration@^1.3.1";
 
 const input = prompt("One-time quote in cents")?.trim();
 if (!input || !/^[0-9]+$/.test(input)) throw new Error("Enter whole cents");
@@ -158,7 +172,7 @@ console.log(bills.at(-1));
 
 Enter each bill in the month you pay it. Include any Base44 payments you keep making in `afterMoveCents`. Leave out bills already paid. The result for each month adds up what you would have spent by then. `moveCents` includes your quote once. Positive `savingsCents` means moving costs less through that month.
 
-## Use this package
+## How to use the guide
 
 The examples here are in the [GitHub source](https://github.com/frishtik/escapebase44-mcp) and the JSR package below. The npm 1.0.0 release has an earlier guide.
 
@@ -189,7 +203,7 @@ The tools are `about_escapebase44`, `what_escapebase44_moves`, `base44_export_vs
 On JSR, select a topic or read the full guide. The source links open the tests on GitHub.
 
 ```js
-import { allText, sections, sectionText } from "jsr:@escapebase44/base44-migration@^1.3.0";
+import { allText, sections, sectionText } from "jsr:@escapebase44/base44-migration@^1.3.1";
 const pricing = sections.find((item) => item.tool === "escapebase44_pricing");
 if (pricing) console.log(sectionText(pricing));
 console.log(allText());
@@ -199,4 +213,4 @@ console.log(allText());
 
 Base44 documents [what the code export includes](https://docs.base44.com/documentation/building-your-app/developer-tools#exporting-your-code) and [its policy on health data](https://docs.base44.com/Community-and-support/Privacy-and-security#hipaa-and-health-data). The US Department of Health and Human Services explains [HIPAA and cloud services](https://www.hhs.gov/hipaa/for-professionals/special-topics/health-information-technology/cloud-computing/index.html).
 
-MIT licensed.
+This guide and calculator are MIT licensed. The paid service supplies the backend source in your own repository under a separate license.

@@ -1,0 +1,3198 @@
+{
+  "date": "2026-12-24",
+  "scope": "Independent stockroom simulation",
+  "startingStock": 10,
+  "fields": {
+    "job": "452",
+    "part": "Bolt M6",
+    "units": 1
+  },
+  "trials": [
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 1,
+      "case": "ordinary",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B"
+      ],
+      "interruption": "none",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 1,
+      "case": "single",
+      "actions": [
+        "A"
+      ],
+      "deliveries": [
+        "A",
+        "A"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 1,
+      "case": "lost-first",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 1,
+      "case": "lost-last",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 1,
+      "case": "no-write",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "before",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "reopened",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 1,
+      "case": "each-call",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 7
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 1,
+      "case": "same-form",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 1,
+      "case": "cap-two",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 2,
+      "case": "ordinary",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B"
+      ],
+      "interruption": "none",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 2,
+      "case": "single",
+      "actions": [
+        "A"
+      ],
+      "deliveries": [
+        "A",
+        "A"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 2,
+      "case": "lost-first",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 2,
+      "case": "lost-last",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 2,
+      "case": "no-write",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "before",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "reopened",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 2,
+      "case": "each-call",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 7
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 2,
+      "case": "same-form",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "chromium",
+      "version": "161.0.8219.4",
+      "run": 2,
+      "case": "cap-two",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 1,
+      "case": "ordinary",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B"
+      ],
+      "interruption": "none",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 1,
+      "case": "single",
+      "actions": [
+        "A"
+      ],
+      "deliveries": [
+        "A",
+        "A"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 1,
+      "case": "lost-first",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 1,
+      "case": "lost-last",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 1,
+      "case": "no-write",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "before",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "reopened",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 1,
+      "case": "each-call",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 7
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 1,
+      "case": "same-form",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 1,
+      "case": "cap-two",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 2,
+      "case": "ordinary",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B"
+      ],
+      "interruption": "none",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 2,
+      "case": "single",
+      "actions": [
+        "A"
+      ],
+      "deliveries": [
+        "A",
+        "A"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 2,
+      "case": "lost-first",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 2,
+      "case": "lost-last",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 2,
+      "case": "no-write",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "before",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "reopened",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 2,
+      "case": "each-call",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 7
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 2,
+      "case": "same-form",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "webkit",
+      "version": "27.2",
+      "run": 2,
+      "case": "cap-two",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 1,
+      "case": "ordinary",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B"
+      ],
+      "interruption": "none",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 1,
+      "case": "single",
+      "actions": [
+        "A"
+      ],
+      "deliveries": [
+        "A",
+        "A"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 1,
+      "case": "lost-first",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 1,
+      "case": "lost-last",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 1,
+      "case": "no-write",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "before",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "reopened",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 1,
+      "case": "each-call",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 7
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 1,
+      "case": "same-form",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 1,
+      "case": "cap-two",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 2,
+      "case": "ordinary",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B"
+      ],
+      "interruption": "none",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 2,
+      "case": "single",
+      "actions": [
+        "A"
+      ],
+      "deliveries": [
+        "A",
+        "A"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 2,
+      "case": "lost-first",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 2,
+      "case": "lost-last",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "B",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [
+            "B"
+          ],
+          "balance": 8
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 2,
+      "case": "no-write",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "before",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "reopened",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 2,
+      "case": "each-call",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A",
+            "B"
+          ],
+          "waiting": [],
+          "balance": 7
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 2,
+      "case": "same-form",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A"
+          ],
+          "waiting": [],
+          "balance": 9
+        }
+      ]
+    },
+    {
+      "browser": "firefox",
+      "version": "162.0.1",
+      "run": 2,
+      "case": "cap-two",
+      "actions": [
+        "A",
+        "B"
+      ],
+      "deliveries": [
+        "A",
+        "A",
+        "B"
+      ],
+      "interruption": "after",
+      "endFields": [
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        },
+        {
+          "job": "452",
+          "part": "Bolt M6",
+          "units": 1
+        }
+      ],
+      "observations": [
+        {
+          "at": "offline",
+          "stored": [],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 10
+        },
+        {
+          "at": "first send",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "reopened",
+          "stored": [
+            "A"
+          ],
+          "waiting": [
+            "A",
+            "B"
+          ],
+          "balance": 9
+        },
+        {
+          "at": "finished",
+          "stored": [
+            "A",
+            "A"
+          ],
+          "waiting": [],
+          "balance": 8
+        }
+      ]
+    }
+  ]
+}

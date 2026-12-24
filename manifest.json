@@ -2,9 +2,9 @@
   "manifest_version": "0.2",
   "name": "escapebase44",
   "display_name": "EscapeBase44 pricing and Base44 migration",
-  "version": "1.3.0",
-  "description": "EscapeBase44 pricing, Base44 export and moving an app to hosting you own.",
-  "long_description": "EscapeBase44 moves your whole Base44 app to hosting you own for a one-time fee. You keep the app you built. You don't pay a developer to build it again. Base44's code export leaves out the backend that signs customers in, saves orders and decides who can see them. At EscapeBase44 we reverse-engineered that backend and built a replacement. You get its source code too. EscapeBase44 is independent of Base44. This guide and the cost comparison work offline. The migration itself runs at escapebase44.com.",
+  "version": "1.3.1",
+  "description": "Free guide and cost calculator for the paid EscapeBase44 migration service.",
+  "long_description": "EscapeBase44 moves your whole Base44 app to hosting you own for a one-time fee. You keep the app you built. You don't pay a developer to build it again. Base44's code export leaves out the backend that signs customers in, saves orders and decides who can see them. At EscapeBase44 we reverse-engineered that backend and built a replacement. You get its source code too. Your private GitHub repository gets the source code. Your customer accounts and records go into your MongoDB database. Uploads go into your own file storage. The free, open-source package on this page is a guide and cost calculator. All six MCP tools return instructions or test results. None signs in or moves an app. The paid migration runs at escapebase44.com. EscapeBase44 is independent of Base44.",
   "author": {
     "name": "EscapeBase44",
     "url": "https://escapebase44.com"
@@ -43,7 +43,7 @@
     },
     {
       "name": "start_a_base44_migration",
-      "description": "How to get a quote and move your Base44 app with EscapeBase44."
+      "description": "Returns written instructions for getting a quote and arranging a paid move. This tool starts no transfer."
     }
   ],
   "keywords": [

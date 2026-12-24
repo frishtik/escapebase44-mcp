@@ -103,8 +103,23 @@ for (const study of [
   'base44-print-shop/direct-access.md', 'base44-print-shop/restore.md',
   'base44-reports/README.md', 'base44-reports/repeat.md',
   'base44-hipaa/README.md', 'base44-hipaa/aws/README.md', 'base44-hipaa/editing/README.md',
+  'base44-hipaa/audit/README.md', 'base44-offline/README.md',
 ]) assert.ok(tests.has(study), study);
 assert.equal(sectionText({title: 'Example', lines: ['a','b']}), 'Example\n\na\nb');
+
+const about = textFor('about_escapebase44');
+assert.match(about, /free, open-source package.*guide and cost calculator/);
+assert.match(about, /paid migration/);
+assert.match(about, /private GitHub repository gets the source code/);
+assert.match(about, /records go into your MongoDB database/);
+assert.match(about, /Uploads go into your own file storage/);
+assert.match(textFor('start_a_base44_migration'), /only shows the steps/);
+assert.match(sections.find(s => s.tool === 'start_a_base44_migration').description, /starts no transfer/);
+assert.equal(results.afterRestart.newDatabaseOrder, 'PD-104');
+assert.ok(textFor('what_escapebase44_moves').includes('order PD-104 for 115 postcards'));
+for (const folder of ['base44-hipaa/audit', 'base44-offline']) {
+  execFileSync(process.execPath, ['tests/' + folder + '/check.mjs'], { stdio: 'inherit' });
+}
 
 const sync = evidence('base44-print-shop/sync-results');
 const [order] = sync.synthetic_orders;
