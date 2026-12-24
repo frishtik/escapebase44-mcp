@@ -6,6 +6,8 @@ We build EscapeBase44. We ran this test on our own Base44 prototype with made-up
 
 Want to keep the whole portal and run it on AWS? We [moved a second app with EscapeBase44](./aws/README.md), deleted the original on Base44 and booked another appointment. The same account could see both visits and open both private PDFs. We checked what Amazon SES actually delivered to the inbox.
 
+Can you keep building with AI after you move? [We added a video visit filter to a fresh portal](./editing/README.md). The editor started with zero appointments. The portal on AWS still had both of ours.
+
 [Download the two-page test and fillable worksheet](https://raw.githubusercontent.com/frishtik/escapebase44-mcp/master/tests/base44-hipaa/clinic-review.pdf) · [See all 12 local runs and the delivery checks](./results.json)
 
 ## Where the form and the PDF went

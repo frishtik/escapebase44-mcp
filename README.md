@@ -80,7 +80,9 @@ EscapeBase44 includes a mobile wrapper and tools to build for the Apple App Stor
 
 We [moved a Base44 patient portal to AWS](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/aws/README.md) with EscapeBase44's HIPAA option. We booked the first visit on Base44 and the second after we deleted the original app. Both intake forms opened from our own S3 bucket. The booking screen and reminder function matched the original code byte for byte.
 
-What if you leave the app on Base44 and use a separate database? Our [Knack test and fillable HIPAA worksheet](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md) show why you need to check the upload and the reminder separately. Both tests used fictional records.
+In a separate test we [asked the AI builder to add a video visit filter after leaving Base44](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/editing/README.md). The editor showed two February visits we made up for the preview. We published the filter. The live portal still showed its two January visits.
+
+What if you leave the app on Base44 and use a separate database? Our [Knack test and fillable HIPAA worksheet](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md) show why you need to check the upload and the reminder separately. All three tests used fictional records.
 
 ## How do I move a Base44 app?
 

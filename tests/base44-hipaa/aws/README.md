@@ -4,6 +4,8 @@ We booked the first visit on Base44. We booked the second after the Base44 app w
 
 We built this test portal at EscapeBase44 and moved it with our HIPAA option on December 23, 2026. We used two fictional visits for that account and kept a third under the owner's account to test access. The server, database, file storage and emails were real.
 
+We tried [editing another portal with AI after leaving Base44](../editing/README.md) the next day. We published a new filter and checked both bookings and both PDFs again.
+
 | On Base44 | On our AWS account, after booking again |
 | --- | --- |
 | ![The office visit on Base44, with a form to book the video visit below it.](./before-phone.png) | ![Both visits in the migrated app. Each has its own intake form and reminder.](./after-phone.png) |

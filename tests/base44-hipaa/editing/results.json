@@ -1,0 +1,248 @@
+{
+  "date": "2026-12-24",
+  "by": "EscapeBase44",
+  "fixture": "One full-stack Base44 app, TanStack Start. All bookings fictional. Separate from the December 23 portal.",
+  "code": {
+    "exportFilesCompared": 114,
+    "filesDifferentAfterBooking": 0,
+    "originalCodeMatchedAfterMove": [
+      "src/routes/index.jsx",
+      "src/lib/server-fns.js",
+      "src/lib/auth-middleware.js",
+      "src/server.js",
+      "base44/entities/Visit.jsonc"
+    ],
+    "draftChangesAfterProvisioning": [
+      "SDK version and plugin range in the two dependency files",
+      "Added a user definition and a disabled function that returns 404"
+    ],
+    "originalAndAWSAppointmentScreensIdentical": true
+  },
+  "deletion": {
+    "confirmedAt": "2026-12-24T02:28:42.731Z",
+    "page": 404,
+    "appRecord": 404
+  },
+  "editor": {
+    "request": "Please add two buttons above my appointments, All visits and Video visits. Start on All visits. When I choose Video visits I only want to see my video appointments. Keep the booking form and the buttons on each appointment working as they do now. Just change the screen.",
+    "submitted": "2026-12-24T02:32:48.286Z",
+    "firstOpen": "One 502 on the preview frame while starting. It recovered. The first test also blocked fonts, icons and a payment script. We allowed these and repeated the check.",
+    "previewSettingsChecked": {
+      "scope": "Selected preview settings in .env.local only",
+      "databaseOnLocalhost": true,
+      "matchedPreviewDatabase": true,
+      "noPopulatedCloudKeysAmongThoseChecked": true,
+      "noStorageProviderSetting": true,
+      "noEmailProviderSetting": true
+    },
+    "snapshots": {
+      "baseline": {
+        "at": "2026-12-24T02:30:27.978Z",
+        "count": 0,
+        "accounts": 1,
+        "schemaCount": 2,
+        "previewVisits": 0,
+        "appVisits": 0,
+        "attachments": 0
+      },
+      "seed": {
+        "at": "2026-12-24T02:32:28.431Z",
+        "count": 2,
+        "accounts": 1,
+        "schemaCount": 2,
+        "previewVisits": 2,
+        "appVisits": 0,
+        "attachments": 0
+      },
+      "edited": {
+        "at": "2026-12-24T02:34:00.414Z",
+        "count": 2,
+        "accounts": 1,
+        "schemaCount": 2,
+        "previewVisits": 2,
+        "appVisits": 0,
+        "attachments": 0
+      },
+      "published": {
+        "at": "2026-12-24T02:38:38.205Z",
+        "count": 2,
+        "accounts": 1,
+        "schemaCount": 2,
+        "previewVisits": 2,
+        "appVisits": 0,
+        "attachments": 0
+      }
+    },
+    "filterInPreview": [
+      "P-217"
+    ],
+    "afterPublishInPreview": [
+      "P-217"
+    ],
+    "changedFiles": [
+      "src/routes/index.jsx"
+    ],
+    "publishRequested": "2026-12-24T02:36:37.057Z",
+    "appWasUnchangedAt": "2026-12-24T02:34:02.279Z",
+    "publishedAt": "2026-12-24T02:38:08.000Z",
+    "sameScreenFileInPublishedVersion": true
+  },
+  "liveOnAWS": {
+    "hosting": {
+      "mongoOnEC2": true,
+      "formsOnS3": true,
+      "emailViaSES": true
+    },
+    "beforeEdit": {
+      "date": "2026-12-24T02:29:11.081Z",
+      "accounts": 2,
+      "visits": 3,
+      "correctRoles": true,
+      "owner": true,
+      "first": true,
+      "second": true
+    },
+    "afterPublish": {
+      "date": "2026-12-24T02:41:31.262Z",
+      "accounts": 2,
+      "visits": 3,
+      "correctRoles": true,
+      "owner": true,
+      "first": true,
+      "second": true,
+      "noDemo": true,
+      "confirm": true
+    },
+    "publishedForms": {
+      "V-108": {
+        "name": "V-108",
+        "bytes": 2042,
+        "storedEncryption": "AES256",
+        "accessDenied": true,
+        "sha256": "008617aeb06a0fddbdae619cd39d638e0768d801894d4abd2d5e8f1ecf4acce6"
+      },
+      "V-109": {
+        "name": "V-109",
+        "bytes": 2045,
+        "storedEncryption": "AES256",
+        "accessDenied": true,
+        "sha256": "8821c42aebece293c23b8ea8bcec5b09d044913386ebab9abe66111f520f55ff"
+      }
+    },
+    "reminder": {
+      "messagesAfterFailedLoad": 0,
+      "oneMessageDelivered": true,
+      "visitTimeInEmail": false,
+      "openedUsingLinkWithoutSignIn": true,
+      "recipientInMailLog": true
+    },
+    "followUpPageLoads": [
+      {
+        "at": "2026-12-24T02:42:20.518Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:42:22.196Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:42:25.502Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:42:31.898Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:42:39.563Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:42:50.277Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:43:02.911Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:43:23.558Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:43:25.315Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:43:28.675Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:43:35.034Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:43:42.663Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:43:53.343Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:44:05.990Z",
+        "status": 200,
+        "portal": true
+      },
+      {
+        "at": "2026-12-24T02:44:26.600Z",
+        "status": 200,
+        "portal": true
+      }
+    ]
+  },
+  "artifacts": {
+    "editor.png": {
+      "bytes": 191849,
+      "sha256": "b7839cf35f03435236907e52feab0315619069752d21d87c555de2d8fc5810dc"
+    },
+    "empty.png": {
+      "bytes": 37720,
+      "sha256": "57938c0f042bf1bf37d81357469594866f2bb5da72c61dee2488abfb3fd13277"
+    },
+    "preview.png": {
+      "bytes": 47778,
+      "sha256": "40b78d2d074867b192354824078beb413cd8e4f228323c8145e3fdcdfe11c9de"
+    },
+    "before-publish.png": {
+      "bytes": 39345,
+      "sha256": "2045ca548809b365ab46be33f2c05b13725223693e6da4462a0362d99ddffd08"
+    },
+    "all-visits.png": {
+      "bytes": 42163,
+      "sha256": "3b5e3e18f97d2e08a949ef522651b0351e00dabb093febdf4d3c6469aaa550c0"
+    },
+    "video-visit.png": {
+      "bytes": 33366,
+      "sha256": "1b4dc8cfcb4173df0d97624bf3a3dd44eaf26c38c5d862cedce5330dc50160be"
+    },
+    "sessions.csv": {
+      "sha256": "2dc98b507b7489f4bac4a76fd8258e79ebd0a58cc6d16e486661c2e94b1f3b86",
+      "bytes": 1017
+    }
+  },
+  "testResourcesRemoved": true
+}
