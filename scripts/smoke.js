@@ -72,6 +72,68 @@ assert.equal(results.deletedOriginal.api, 404);
 assert.ok(results.serverRestart.verified);
 assert.equal(results.attachments['original.png'].sha256, results.attachments['moved.png'].sha256);
 
+// The result from a tool needs to stand alone. The README, CLI and skill must
+// also keep the studies a reader could check before this build.
+const guideFile = (file) => readFileSync(new URL('../' + file, import.meta.url), 'utf8');
+const evidence = (name) => JSON.parse(guideFile('tests/' + name + '.json'));
+const textFor = (name) => sectionText(sections.find((s) => s.tool === name));
+const article = guideFile('README.md');
+const skill = guideFile('skills/base44-migration/SKILL.md');
+const tests = new Set();
+const sourceRoot = 'https://github.com/frishtik/escapebase44-mcp/blob/master/tests/';
+for (const section of sections) {
+  for (const item of section.examples ?? []) {
+    assert.ok(item.url.startsWith(sourceRoot));
+    const file = item.url.slice(sourceRoot.length);
+    assert.ok(!file.includes('..') && guideFile('tests/' + file).startsWith('# '));
+    assert.ok(!tests.has(file), file);
+    tests.add(file);
+    for (const document of [article, skill]) {
+      assert.ok(document.includes(`[${item.title}](${item.url})`), file);
+      assert.ok(document.includes(item.text), file);
+    }
+    assert.ok(sectionText(section).includes(item.url));
+    assert.ok(sectionText(section).includes(item.text));
+  }
+}
+for (const study of [
+  'base44-print-shop/README.md', 'base44-lock-in/README.md',
+  'base44-users-and-files/README.md', 'base44-users-and-files/late-signup.md',
+  'base44-export/README.md', 'base44-print-shop/github-sync.md',
+  'base44-print-shop/direct-access.md', 'base44-print-shop/restore.md',
+  'base44-reports/README.md', 'base44-reports/repeat.md',
+  'base44-hipaa/README.md', 'base44-hipaa/aws/README.md', 'base44-hipaa/editing/README.md',
+]) assert.ok(tests.has(study), study);
+assert.equal(sectionText({title: 'Example', lines: ['a','b']}), 'Example\n\na\nb');
+
+const sync = evidence('base44-print-shop/sync-results');
+const [order] = sync.synthetic_orders;
+const [oldRule, newRule] = order.job_slips_in_sequence;
+assert.equal(sync.synthetic_orders.length, 2);
+assert.equal(sync.files_with_either_order_reference, 0);
+assert.equal(sync.files_with_either_record_id, 0);
+const exported = textFor('base44_export_vs_migration');
+assert.ok(exported.includes(`${order.postcards} cards now took ${newRule.sheets} sheets instead of ${oldRule.sheets}`));
+assert.match(exported, /Taking two orders changed zero files on GitHub/);
+assert.match(exported, /base44-print-shop\/github-sync\.md/);
+assert.match(exported, /250 per page/);
+assert.match(exported, /still missed seven/);
+assert.match(exported, /5,000 on Base44 and on our local EscapeBase44 copy/);
+assert.match(textFor('escapebase44_pricing'), /separate monthly hosting estimate/);
+const aws = evidence('base44-hipaa/aws/results');
+assert.equal(aws.originalAfterDeletion.portalStatus, 404);
+assert.equal(aws.reminders.after.requiredSignInToReadLink, false);
+assert.equal(aws.reminders.after.visitRefOrDateInEmail, false);
+const edit = evidence('base44-hipaa/editing/results');
+assert.equal(edit.editor.snapshots.baseline.count, 0);
+assert.equal(edit.editor.snapshots.seed.previewVisits, 2);
+assert.equal(edit.liveOnAWS.afterPublish.noDemo, true);
+const clinic = textFor('hipaa_eu_and_mobile');
+for (const line of ["can't sign a Business Associate Agreement", "EscapeBase44 doesn't sign a BAA",
+  'only test data', 'resets it once', 'without signing in', 'January video visit',
+  'base44-hipaa/aws/README.md', 'base44-hipaa/editing/README.md']) assert.ok(clinic.includes(line), line);
+console.log('Checked', tests.size, 'linked examples against the guide, skill and tool responses');
+
 const cli = execFileSync(process.execPath, [pkg.bin.escapebase44], { encoding: 'utf8' });
 assert.ok(cli.startsWith(text + '\n\nCommands:'));
 console.log('Cost comparisons and CLI text passed');

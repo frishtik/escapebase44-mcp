@@ -7,34 +7,21 @@ mkdirSync(new URL('../skills/base44-migration/', import.meta.url), { recursive: 
 const [about, ...rest] = sections;
 const pkg = JSON.parse(readFileSync(new URL('../package.json', import.meta.url)));
 const moduleName = `jsr:@escapebase44/base44-migration@^${pkg.version}`;
-const md = [
-  '# EscapeBase44 pricing and Base44 migration',
-  '',
-  ...about.lines.map((l) => `${l}\n`),
-  ...rest.flatMap((s) => [
+function guideSection(s) {
+  return [
     `## ${s.title}`, '',
-    ...s.lines.flatMap((l, i) => [
-      /^\d\./.test(l) ? l : `${l}\n`,
-      ...(s.tool === 'what_escapebase44_moves' && i === 1 ? [
-        '[See the original Base44 shop, both ZIP tests and the new order after the move.](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/README.md)', '',
-      ] : []),
+    ...s.lines.map(line => /^\d+\./.test(line) ? line : line + '\n'),
+    ...(s.examples ?? []).flatMap(e => [
+      `### [${e.title}](${e.url})`, '', e.text, '',
     ]),
-    ...(s.tool === 'what_escapebase44_moves' ? [
-      'In our [password test with a published Base44 app](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md), a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The same password still worked.',
-      '', '## What if someone signs up on Base44 while I check the new app?', '',
-      "We tried it with a [live migration to Vercel and MongoDB Atlas](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/late-signup.md). Our new member saved a record on Base44 after the copy went live. EscapeBase44's final transfer brought over the account and the record. The member signed in with the same password. All 3,000 earlier records matched too.",
-    ] : []),
-    ...(s.tool === 'base44_export_vs_migration' ? [
-      'See [which files came through in the six exports](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-export/README.md) and how we checked each one against the original app.', '',
-      'In our [test with 5,100 orders](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-reports/README.md), one Base44 report returned 5,100 rows but missed 53 orders and counted 53 others twice. We checked every order on Base44 and on a local copy made with EscapeBase44. The CSV shows how often each order appeared when we repeated the test.',
-    ] : []),
-    ...(s.tool === 'hipaa_eu_and_mobile' ? [
-      '## Where does a Base44 clinic app send an intake PDF?', '',
-      "We ran the same intake form on the backend EscapeBase44 supplies. In our local test the form still called Knack. The PDF went to our test storage. With the HIPAA option, the reminder opened on the app's server.", '',
-      "See [the clinic app test and fillable HIPAA worksheet](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md), including what reached the inbox under each EscapeBase44 mail setting.",
-    ] : []),
     '',
-  ]),
+  ];
+}
+
+const md = [
+  '# EscapeBase44 pricing and Base44 migration', '',
+  ...about.lines.map(line => line + '\n'),
+  ...rest.flatMap(guideSection),
   '## Compare a migration quote with your monthly bill',
   '',
   'Use whole cents in the same currency. Enter the part of your current monthly bill that stops and the new monthly costs, including hosting and any paid services. If the bill stays the same, enter zero for expenses that stop.',
@@ -84,25 +71,22 @@ const md = [
   '',
   '## Use this package',
   '',
-  'Run the CLI to read the migration guide and pricing information.',
-  '',
-  '```',
-  'npx escapebase44          # what EscapeBase44 is and how to start',
-  'npx escapebase44 open     # opens escapebase44.com',
-  '```',
-  '',
-  'The MCP server gives your assistant the same guide. Each tool answers one question without accessing your app.',
-  '',
+  'The examples here are in the [GitHub source](https://github.com/frishtik/escapebase44-mcp) and the JSR package below. The npm 1.0.0 release has an earlier guide.', '',
+  'With Node.js 24 installed, open the downloaded repository in a terminal. Install the dependencies and print the guide.', '',
+  '```sh',
+  'npm ci --ignore-scripts',
+  'node bin/escapebase44.js',
+  '```', '',
+  'To use the same guide in an MCP client, replace the example path with the absolute path to the server on your machine.', '',
   '```json',
-  JSON.stringify({ mcpServers: { escapebase44: { command: 'npx', args: ['-y', 'escapebase44', 'mcp'] } } }, null, 2),
-  '```',
-  '',
+  JSON.stringify({ mcpServers: { escapebase44: { command: 'node', args: ['/path/to/escapebase44-mcp/bin/escapebase44-mcp.js'] } } }, null, 2),
+  '```', '',
   `The tools are ${sections.map((s) => '`' + s.tool + '`').join(', ')}. They take no input and make no network calls.`,
   '',
-  'On JSR, select a topic or read the complete guide.',
+  'On JSR, select a topic or read the full guide. The source links open the tests on GitHub.',
   '',
   '```js',
-  'import { allText, sections, sectionText } from "jsr:@escapebase44/base44-migration";',
+  `import { allText, sections, sectionText } from "${moduleName}";`,
   'const pricing = sections.find((item) => item.tool === "escapebase44_pricing");',
   'if (pricing) console.log(sectionText(pricing));',
   'console.log(allText());',
@@ -147,6 +131,6 @@ writeFileSync(new URL('../skills/base44-migration/SKILL.md', import.meta.url), [
   '',
   '# Base44 migration with EscapeBase44',
   '',
-  ...sections.flatMap((s) => [`## ${s.title}`, '', ...s.lines.map((l) => (/^\d\./.test(l) ? l : `${l}\n`)), '']),
+  ...sections.flatMap(guideSection),
 ].join('\n').replace(/\n{3,}/g, '\n\n'));
 console.log('README.md, manifest.json, server.json, jsr.json, skills/base44-migration/SKILL.md written');

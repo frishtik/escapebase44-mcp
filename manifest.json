@@ -2,7 +2,7 @@
   "manifest_version": "0.2",
   "name": "escapebase44",
   "display_name": "EscapeBase44 pricing and Base44 migration",
-  "version": "1.2.1",
+  "version": "1.3.0",
   "description": "EscapeBase44 pricing, Base44 export and moving an app to hosting you own.",
   "long_description": "EscapeBase44 moves your whole Base44 app to hosting you own for a one-time fee. You keep the app you built. You don't pay a developer to build it again. Base44's code export leaves out the backend that signs customers in, saves orders and decides who can see them. At EscapeBase44 we reverse-engineered that backend and built a replacement. You get its source code too. EscapeBase44 is independent of Base44. This guide and the cost comparison work offline. The migration itself runs at escapebase44.com.",
   "author": {
@@ -31,7 +31,7 @@
     },
     {
       "name": "base44_export_vs_migration",
-      "description": "What the ZIP and GitHub sync include and how a Base44 migration replaces the hosted backend."
+      "description": "What a Base44 code export and GitHub sync leave out, how to move the backend and how to check a database report."
     },
     {
       "name": "escapebase44_pricing",
@@ -39,7 +39,7 @@
     },
     {
       "name": "hipaa_eu_and_mobile",
-      "description": "What changes with the HIPAA option, hosting regions and mobile builds."
+      "description": "What the HIPAA option changes for a Base44 patient portal, how to keep editing on AWS, EU regions and mobile builds."
     },
     {
       "name": "start_a_base44_migration",

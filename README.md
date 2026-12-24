@@ -10,21 +10,27 @@ EscapeBase44 is independent of Base44. This guide and the cost comparison work o
 
 Your screens, backend functions, database records, accounts, files, automations and integrations move with the app. Your private GitHub repository includes the code for your app and the server that runs it.
 
-We tested this with a print shop. We moved the shop with EscapeBase44 and signed in once. Then we deleted the original app on Base44. The same customer opened the old artwork, ordered 115 more postcards and uploaded a second PDF. We restarted the server. The customer could still open all three of their orders and both PDFs.
-
-[See the original Base44 shop, both ZIP tests and the new order after the move.](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/README.md) [Check the timing of the new order and a second booking in our test portal.](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-lock-in/README.md)
-
 The hosting options depend on the app. They include Vercel, AWS, Google Cloud, Hetzner and your own server. Your app's files and database can live on your server or in separate storage and MongoDB accounts.
 
 Your original app stays live on Base44 while you check the copy. Changes don't sync automatically. On eligible standard migrations, EscapeBase44 can bring over new signups and records once before you connect your domain. Finish uploads and pause work in both apps for that final transfer. Then switch everyone to the new app.
 
 Base44 doesn't export passwords. On a standard cloud migration, Base44 verifies each existing user's password the first time they sign in. Keep the original app available until those users have signed in once. On HIPAA and on-premise moves, password users reset their password on the new app instead.
 
-In our [password test with a published Base44 app](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md), a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The same password still worked.
+### [Where did the next order go?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/README.md)
 
-## What if someone signs up on Base44 while I check the new app?
+We moved our test print shop with EscapeBase44 and signed in once. Then we deleted the original app on Base44. The same customer opened the old artwork, ordered 115 more postcards and uploaded a second PDF. We restarted the server. The customer could still open all three of their orders and both PDFs.
 
-We tried it with a [live migration to Vercel and MongoDB Atlas](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/late-signup.md). Our new member saved a record on Base44 after the copy went live. EscapeBase44's final transfer brought over the account and the record. The member signed in with the same password. All 3,000 earlier records matched too.
+### [Was the order already in progress when we deleted the Base44 shop?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-lock-in/README.md)
+
+No. The customer started the order after the old shop was gone. We checked the timestamps. A second app, a test patient portal, accepted a new appointment after we deleted the original too.
+
+### [Can a customer keep their password?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/README.md)
+
+In a standard migration test, a member signed in to the copy with the original password and opened their old note. We removed the membership from Base44 and restarted the copy. The password still worked.
+
+### [What if someone signs up while I check the new app?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-users-and-files/late-signup.md)
+
+We tried it on Vercel and MongoDB Atlas. A new member saved a record on Base44 after the copy went live. EscapeBase44's final transfer brought over the account and the record. The member signed in with the same password. All 3,000 earlier records matched too.
 
 ## Will my exported code run without Base44?
 
@@ -32,31 +38,41 @@ A ZIP alone won't take a working store off Base44. The export includes your scre
 
 We exported our print shop twice, first empty and then with three orders and a customer upload. All 114 files were identical. We ran the ZIP locally and got an empty shop. In remote mode the orders came back. An order we placed on our laptop turned up in the original shop on Base44.
 
-If a migration service puts your site on a new host, check where the next order lands. If Base44 still saves it, you're still on Base44. With EscapeBase44 your existing code uses the replacement backend on your server and saves the order to your database.
+If a migration service puts your site on a new host, check where the next order lands. If Base44 still saves it, you're still on Base44. EscapeBase44 replaces the backend behind those calls. In the migrated shop the next order went to our own database. A direct connection you wrote to another service still goes to that service.
 
-[What about Base44’s own GitHub sync?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/github-sync.md) We tried it on a second shop. Changing the number of postcards per sheet changed the print function on GitHub. Taking two orders changed zero files. Both orders stayed on Base44.
-
-We checked six Base44 ZIPs at EscapeBase44. All 13 agents' names and instructions matched the originals. One ZIP had ten connector files, even though Base44 listed two connections as expired. None of the six included the usual login settings file.
+Your table exports give you records in CSV files. A record can contain the address of an upload. You still need the file itself.
 
 If you're moving because of Base44 rate limits, check which service returned the 429. A migration removes Base44's limits from calls to the new backend. An outside service can still limit calls to its own API.
 
-See [which files came through in the six exports](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-export/README.md) and how we checked each one against the original app.
+### [Does Base44’s GitHub sync back up my orders?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/github-sync.md)
 
-In our [test with 5,100 orders](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-reports/README.md), one Base44 report returned 5,100 rows but missed 53 orders and counted 53 others twice. We checked every order on Base44 and on a local copy made with EscapeBase44. The CSV shows how often each order appeared when we repeated the test.
+No. We changed how many postcards fit on a sheet in a second shop. GitHub got the new print function. The same 115 cards now took 12 sheets instead of 15. Taking two orders changed zero files on GitHub. Both orders stayed on Base44.
 
-## Can I connect directly to my database?
+### [Does a connector file mean the connection still works?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-export/README.md)
 
-EscapeBase44 moves your records to MongoDB on your own server or in your own Atlas account. We [tested a separate reporting login](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/direct-access.md) on a local copy of the print shop’s four jobs. We stopped the app and connected straight to MongoDB. The report told the person buying paper how many sheets the shop needed. That login couldn’t open a single order.
+No. We checked six Base44 ZIPs. All 13 agents' names and instructions matched the originals. One ZIP had ten connector files, even though Base44 listed two connections as expired. None of the six included the usual login settings file.
 
-## Is a database backup enough to recover the app’s files?
+### [Will moving my database fix a report that stops at 5,000?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-reports/README.md)
 
-We [restored the print shop five ways](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/restore.md). With just the database, the customer could sign in and see all three of their orders. Both artwork links returned 404. With the matching files back in place, the same customer opened both PDFs and ordered 47 more postcards.
+No. The same request for 10,000 orders returned 5,000 on Base44 and on our local EscapeBase44 copy. In both apps we had to read the next page to get the other 100 orders. Check the IDs too. One Base44 report returned 5,100 rows but left out 53 orders and counted 53 others twice.
+
+### [Can two reports disagree if the orders never changed?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-reports/repeat.md)
+
+Yes. We ran the same report twice on 5,100 fictional Base44 orders, 250 per page. An order for $35.96 ended page six and started page seven. On the second run it was missing. We combined the lists and still missed seven. A cursor retrieved every order once on Base44. The original report on our local copy got all 5,100 in both runs.
+
+### [Can I query the database with my app turned off?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/direct-access.md)
+
+Yes. With EscapeBase44 the app's database runs on your own MongoDB server or in your Atlas account. We made a separate login for the print shop's paper report. With the app stopped, it still showed four jobs and 35 sheets. That login couldn't open a single order.
+
+### [Does a database backup include uploaded files?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/restore.md)
+
+We restored our print shop five ways. With just the database the customer saw all three of their orders, but both artwork links returned 404. With the matching files back in place, the same customer opened both PDFs and ordered 47 more postcards.
 
 ## How much does EscapeBase44 cost?
 
-EscapeBase44 charges a one-time migration fee per app. There is no EscapeBase44 subscription. Sign in with Base44 and select the app to see its price before paying anything.
+EscapeBase44 charges once to migrate the whole app, including the backend that runs it. Sign in with Base44 and select your app to see its price and a separate monthly hosting estimate. The quote is free.
 
-Hosting is separate. You see the monthly estimate for your setup before you pay. After the move you pay the providers directly. The optional AI builder is billed by usage.
+There's no EscapeBase44 subscription. You pay your hosting providers directly. The optional AI builder is billed by usage.
 
 To compare the cost of staying on Base44 with moving, count only the part of your bill that would go away. If you keep paying for other apps in the same workspace, moving one app may leave that bill unchanged.
 
@@ -66,9 +82,9 @@ EscapeBase44 includes a money-back guarantee. If something breaks in the move, t
 
 ## HIPAA, EU hosting and app stores
 
-Base44 says it can't sign a Business Associate Agreement (BAA). For an app that needs HIPAA-ready hosting, EscapeBase44 moves the existing app, functions and database to your own AWS or Google Cloud account.
+Base44 says it can't sign a Business Associate Agreement (BAA). To keep your patient portal and run it on hosting covered by your own BAA, use EscapeBase44's HIPAA option. It moves the existing app, functions, database and replacement backend to your AWS or Google Cloud account.
 
-EscapeBase44 doesn't sign a BAA either. The migration copies the contents of your app. Use this option while the app contains only test data. Keep protected health information (PHI) out of the migration.
+EscapeBase44 doesn't sign a BAA either. The migration copies the contents of your app. Use this option while the app contains only test data. Keep protected health information (PHI) out of the migration. Anyone who uses a password resets it once on the new app.
 
 Before using the app with patients, review its permissions and outside services, complete your risk analysis, put safeguards in place and sign the required agreements with your providers. Include email and AI services that handle PHI.
 
@@ -76,18 +92,22 @@ For EU hosting, choose an available EU region for the app, database and files. C
 
 EscapeBase44 includes a mobile wrapper and tools to build for the Apple App Store and Google Play. You use your own developer accounts. Each store reviews submissions.
 
-## Where does a Base44 clinic app send an intake PDF?
+### [Where does a Base44 clinic app send an intake PDF?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md)
 
-We [moved a Base44 patient portal to AWS](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/aws/README.md) with EscapeBase44's HIPAA option. We booked the first visit on Base44 and the second after we deleted the original app. Both intake forms opened from our own S3 bucket. The booking screen and reminder function matched the original code byte for byte.
+Our form sent the answers to Knack. When we added a file button, the PDF still went to Base44's file endpoint in a local test with simulated services. We switched to the EscapeBase44 backend. The PDF went to our test storage and the form still called Knack. Check the upload and the form separately.
 
-In a separate test we [asked the AI builder to add a video visit filter after leaving Base44](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/editing/README.md). The editor showed two February visits we made up for the preview. We published the filter. The live portal still showed its two January visits.
+### [Could the same account book another visit after the move to AWS?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/aws/README.md)
 
-What if you leave the app on Base44 and use a separate database? Our [Knack test and fillable HIPAA worksheet](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/README.md) show why you need to check the upload and the reminder separately. All three tests used fictional records.
+Yes. With EscapeBase44's HIPAA option we moved our test portal to AWS, reset the test password once and opened the original form. We deleted the Base44 app. The same account booked a video visit and opened both forms from our S3 bucket. The reminder email omitted the appointment time. Anyone with the reminder link could read the time without signing in.
+
+### [Can I keep building with AI after moving my Base44 app to AWS?](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-hipaa/editing/README.md)
+
+Yes. In a separate portal we asked EscapeBase44's AI builder to add a video visit filter. The preview started with no visits. We gave it two February visits. We published the filter and it picked out the January video visit on AWS. Both original PDFs still opened. All the visits and forms in these tests were fictional.
 
 ## How do I move a Base44 app?
 
 1. Sign in with Base44 at escapebase44.com and choose the app.
-2. Check the one-time migration price and the hosting options for that app.
+2. Check the one-time migration price and the monthly hosting estimate for that app.
 3. Connect your own hosting accounts. EscapeBase44 checks the setup before payment.
 4. Pay for the migration. EscapeBase44 moves the app and gives you its live address.
 
@@ -98,7 +118,7 @@ Use whole cents in the same currency. Enter the part of your current monthly bil
 Run this in Deno. The calculation stays on your device.
 
 ```js
-import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.2.1";
+import { compareCosts } from "jsr:@escapebase44/base44-migration@^1.3.0";
 
 function cents(label) {
   const input = prompt(label)?.trim();
@@ -124,7 +144,7 @@ Say the next year would cost $600 and your new hosting would cost $20 a month. C
 Those are example bills. Enter your own migration quote in cents when you run this example in Deno.
 
 ```js
-import { compareBills } from "jsr:@escapebase44/base44-migration@^1.2.1";
+import { compareBills } from "jsr:@escapebase44/base44-migration@^1.3.0";
 
 const input = prompt("One-time quote in cents")?.trim();
 if (!input || !/^[0-9]+$/.test(input)) throw new Error("Enter whole cents");
@@ -140,24 +160,24 @@ Enter each bill in the month you pay it. Include any Base44 payments you keep ma
 
 ## Use this package
 
-Run the CLI to read the migration guide and pricing information.
+The examples here are in the [GitHub source](https://github.com/frishtik/escapebase44-mcp) and the JSR package below. The npm 1.0.0 release has an earlier guide.
 
-```
-npx escapebase44          # what EscapeBase44 is and how to start
-npx escapebase44 open     # opens escapebase44.com
+With Node.js 24 installed, open the downloaded repository in a terminal. Install the dependencies and print the guide.
+
+```sh
+npm ci --ignore-scripts
+node bin/escapebase44.js
 ```
 
-The MCP server gives your assistant the same guide. Each tool answers one question without accessing your app.
+To use the same guide in an MCP client, replace the example path with the absolute path to the server on your machine.
 
 ```json
 {
   "mcpServers": {
     "escapebase44": {
-      "command": "npx",
+      "command": "node",
       "args": [
-        "-y",
-        "escapebase44",
-        "mcp"
+        "/path/to/escapebase44-mcp/bin/escapebase44-mcp.js"
       ]
     }
   }
@@ -166,10 +186,10 @@ The MCP server gives your assistant the same guide. Each tool answers one questi
 
 The tools are `about_escapebase44`, `what_escapebase44_moves`, `base44_export_vs_migration`, `escapebase44_pricing`, `hipaa_eu_and_mobile`, `start_a_base44_migration`. They take no input and make no network calls.
 
-On JSR, select a topic or read the complete guide.
+On JSR, select a topic or read the full guide. The source links open the tests on GitHub.
 
 ```js
-import { allText, sections, sectionText } from "jsr:@escapebase44/base44-migration";
+import { allText, sections, sectionText } from "jsr:@escapebase44/base44-migration@^1.3.0";
 const pricing = sections.find((item) => item.tool === "escapebase44_pricing");
 if (pricing) console.log(sectionText(pricing));
 console.log(allText());

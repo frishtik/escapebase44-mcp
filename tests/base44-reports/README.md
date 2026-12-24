@@ -54,6 +54,8 @@ Look at the orders for **$48.20** and **$48.26**. They share a timestamp (group 
 
 Try `=COUNTIF(C2:C5101,0)` in a spreadsheet. It gives 37 missing orders. `=SUMPRODUCT(A2:A5101,C2:C5101)/100` gives $130,026.22. The report was just $1.72 high.
 
+[What if you combine the two reports?](./repeat.md) Thirty orders looked new even though nobody placed one. Seven were missing from both lists.
+
 ## What we tested
 
 Both tests used the same public visitor access and the same Base44 JavaScript SDK, version 0.8.70. We checked each ID, value, group and creation time. We checked the new app after a restart and read the original again. All 5,100 records matched.

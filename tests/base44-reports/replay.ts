@@ -1,7 +1,7 @@
 // Recheck the 18 reports in this directory's synthetic test fixture.
 // Each amount is unique here, so it identifies an order in this fixture only.
 // deno-lint-ignore no-import-prefix -- This example runs as a standalone file.
-import { compareIds } from "jsr:@escapebase44/base44-database-limits@1.0.0";
+import * as limits from "jsr:@escapebase44/base44-database-limits@1.1.0";
 
 const csv = await Deno.readTextFile(
   new URL("./copies-per-amount.csv", import.meta.url),
@@ -37,6 +37,7 @@ const cases = [
   "cursor_100",
 ];
 const runs = cases.flatMap((name) => ["base44_" + name, "local_" + name]);
+const reports = new Map<string, string[]>();
 const summaries = runs.map((name, j) => {
   const column = j + 2;
   check(names[column] === name, name);
@@ -54,7 +55,8 @@ const summaries = runs.map((name, j) => {
     if (copies === 2) repeatedCents += i;
     for (let n = 0; n < copies; n++) reported.push(ids[i]);
   }
-  const result = compareIds(ids, reported);
+  reports.set(name, reported);
+  const result = limits.compareIds(ids, reported);
   const sum = reported.reduce((n, id) => n + Number(id), 0);
   const difference = sum - 13_002_450;
   check(
@@ -78,3 +80,66 @@ const summaries = runs.map((name, j) => {
   };
 });
 console.table(summaries);
+
+// The two 250-row reports used exactly the same orders, in different reads.
+function twice(method: string) {
+  const first = reports.get(method + "_250_1")!;
+  const second = reports.get(method + "_250_2")!;
+  return limits.compareReports(ids, first, second);
+}
+const pair = twice("base44_offset");
+check(
+  pair.first.missing === 37 && pair.second.missing === 38,
+  "two 250-row reports",
+);
+check(
+  pair.onlyInSecond === 30 && pair.onlyInFirst === 31,
+  "apparent order changes",
+);
+check(pair.repeatedInBoth === 9 && pair.missingFromBoth === 7, "common errors");
+for (const method of ["base44_cursor", "local_offset", "local_cursor"]) {
+  const control = twice(method);
+  check(control.first.matches && control.second.matches, method + " controls");
+}
+
+check(
+  names[20] === "position_1_in_column_c" &&
+    names[21] === "position_2_in_column_c",
+  "position columns",
+);
+const positions = new Set<number>();
+let omittedCents = 0;
+for (const row of rows) {
+  const slots = row.slice(20).filter((value) => value !== "");
+  check(slots.length === Number(row[2]), "first report occurrences");
+  for (const position of slots) {
+    const at = Number(position);
+    check(
+      Number.isSafeInteger(at) && at >= 1 && at <= rows.length &&
+        !positions.has(at),
+      "distinct positions",
+    );
+    positions.add(at);
+  }
+  if (row[2] === "0" && row[8] === "0") omittedCents += Number(row[0]);
+}
+check(
+  positions.size === 5100 && omittedCents === 14_380,
+  "positions and omitted total",
+);
+const example = rows[3596];
+check(
+  example[2] === "2" && example[8] === "0" && example[20] === "1500" &&
+    example[21] === "1501",
+  "page six to seven",
+);
+console.log("Only in the first list", pair.onlyInFirst);
+console.log("Only in the second list", pair.onlyInSecond);
+console.log(
+  "Missing from both",
+  pair.missingFromBoth,
+  "worth",
+  omittedCents,
+  "cents",
+);
+console.log("Counted more than once in both", pair.repeatedInBoth);
