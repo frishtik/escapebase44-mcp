@@ -48,6 +48,10 @@ In our [test with 5,100 orders](https://github.com/frishtik/escapebase44-mcp/blo
 
 EscapeBase44 moves your records to MongoDB on your own server or in your own Atlas account. We [tested a separate reporting login](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/direct-access.md) on a local copy of the print shop’s four jobs. We stopped the app and connected straight to MongoDB. The report told the person buying paper how many sheets the shop needed. That login couldn’t open a single order.
 
+## Is a database backup enough to recover the app’s files?
+
+We [restored the print shop five ways](https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/restore.md). With just the database, the customer could sign in and see all three of their orders. Both artwork links returned 404. With the matching files back in place, the same customer opened both PDFs and ordered 47 more postcards.
+
 ## How much does EscapeBase44 cost?
 
 EscapeBase44 charges a one-time migration fee per app. There is no EscapeBase44 subscription. Sign in with Base44 and select the app to see its price before paying anything.

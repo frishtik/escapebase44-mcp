@@ -1,0 +1,479 @@
+{
+  "subject": "Restoring a local shop with matching, missing, earlier and deliberately swapped files",
+  "date": "2026-12-24",
+  "software": {
+    "database": "MongoDB 7.0.50",
+    "database_tools": "100.20.1",
+    "file_server": "Caddy 2.11.9",
+    "client": "Base44 SDK 0.8.70"
+  },
+  "scope": "Local test on the EscapeBase44 backend with fictional orders, two accounts and two PDF files. No customer records or external backup service.",
+  "runs": [
+    [
+      {
+        "at": "2026-12-24T03:08:25.208+02:00",
+        "event": "Saved before",
+        "orders": 3,
+        "postcards": 151,
+        "sheets": 20,
+        "references": [
+          "PD-101"
+        ],
+        "pdfs": 1,
+        "hardlinks": true
+      },
+      {
+        "at": "2026-12-24T03:08:25.565+02:00",
+        "event": "Saved after",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 2,
+        "hardlinks": true
+      },
+      {
+        "at": "2026-12-24T03:08:26.157+02:00",
+        "event": "Original local server and database stopped, original working directory gone",
+        "snapshots": 2
+      },
+      {
+        "at": "2026-12-24T03:08:31.097+02:00",
+        "event": "Fresh database",
+        "database": "before",
+        "files": "before",
+        "orders": 3,
+        "postcards": 151,
+        "sheets": 20,
+        "references": [
+          "PD-101"
+        ],
+        "pdfs": 1,
+        "fileset_matches": true,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "matches",
+            "status": 200,
+            "filename": "saturday.pdf",
+            "bytes": 2040
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:08:36.374+02:00",
+        "event": "Fresh database",
+        "database": "after",
+        "files": "none",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 0,
+        "fileset_matches": false,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "missing",
+            "status": 404
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "artwork": "missing",
+            "status": 404
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:08:41.587+02:00",
+        "event": "Fresh database",
+        "database": "after",
+        "files": "before",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 1,
+        "fileset_matches": false,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "matches",
+            "status": 200,
+            "filename": "saturday.pdf",
+            "bytes": 2040
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "artwork": "missing",
+            "status": 404
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:08:46.844+02:00",
+        "event": "Fresh database",
+        "database": "after",
+        "files": "swapped",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 2,
+        "fileset_matches": true,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "wrong PDF",
+            "status": 200,
+            "filename": "sunday.pdf",
+            "bytes": 2031
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "artwork": "wrong PDF",
+            "status": 200,
+            "filename": "saturday.pdf",
+            "bytes": 2040
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:08:51.775+02:00",
+        "event": "Fresh database",
+        "database": "after",
+        "files": "after",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 2,
+        "fileset_matches": true,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "matches",
+            "status": 200,
+            "filename": "saturday.pdf",
+            "bytes": 2040
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "artwork": "matches",
+            "status": 200,
+            "filename": "sunday.pdf",
+            "bytes": 2031
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:08:52.105+02:00",
+        "event": "New order on recovered app",
+        "orders": 5,
+        "postcards": 313,
+        "sheets": 41,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "reference": "PD-106"
+      },
+      {
+        "at": "2026-12-24T03:08:52.576+02:00",
+        "event": "All temporary processes stopped and local test data removed"
+      }
+    ],
+    [
+      {
+        "at": "2026-12-24T03:09:13.120+02:00",
+        "event": "Saved before",
+        "orders": 3,
+        "postcards": 151,
+        "sheets": 20,
+        "references": [
+          "PD-101"
+        ],
+        "pdfs": 1,
+        "hardlinks": true
+      },
+      {
+        "at": "2026-12-24T03:09:13.477+02:00",
+        "event": "Saved after",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 2,
+        "hardlinks": true
+      },
+      {
+        "at": "2026-12-24T03:09:14.007+02:00",
+        "event": "Original local server and database stopped, original working directory gone",
+        "snapshots": 2
+      },
+      {
+        "at": "2026-12-24T03:09:18.852+02:00",
+        "event": "Fresh database",
+        "database": "before",
+        "files": "before",
+        "orders": 3,
+        "postcards": 151,
+        "sheets": 20,
+        "references": [
+          "PD-101"
+        ],
+        "pdfs": 1,
+        "fileset_matches": true,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "matches",
+            "status": 200,
+            "filename": "saturday.pdf",
+            "bytes": 2040
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:09:24.032+02:00",
+        "event": "Fresh database",
+        "database": "after",
+        "files": "none",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 0,
+        "fileset_matches": false,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "missing",
+            "status": 404
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "artwork": "missing",
+            "status": 404
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:09:29.422+02:00",
+        "event": "Fresh database",
+        "database": "after",
+        "files": "before",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 1,
+        "fileset_matches": false,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "matches",
+            "status": 200,
+            "filename": "saturday.pdf",
+            "bytes": 2040
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "artwork": "missing",
+            "status": 404
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:09:34.615+02:00",
+        "event": "Fresh database",
+        "database": "after",
+        "files": "swapped",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 2,
+        "fileset_matches": true,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "wrong PDF",
+            "status": 200,
+            "filename": "sunday.pdf",
+            "bytes": 2031
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "artwork": "wrong PDF",
+            "status": 200,
+            "filename": "saturday.pdf",
+            "bytes": 2040
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:09:40.006+02:00",
+        "event": "Fresh database",
+        "database": "after",
+        "files": "after",
+        "orders": 4,
+        "postcards": 266,
+        "sheets": 35,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "pdfs": 2,
+        "fileset_matches": true,
+        "restored_order_fields_equal": true,
+        "sign_in": true,
+        "customer": [
+          {
+            "ref": "PD-101",
+            "count": 70,
+            "artwork": "matches",
+            "status": 200,
+            "filename": "saturday.pdf",
+            "bytes": 2040
+          },
+          {
+            "ref": "PD-103",
+            "count": 56,
+            "artwork": "none"
+          },
+          {
+            "ref": "PD-104",
+            "count": 115,
+            "artwork": "matches",
+            "status": 200,
+            "filename": "sunday.pdf",
+            "bytes": 2031
+          }
+        ]
+      },
+      {
+        "at": "2026-12-24T03:09:40.333+02:00",
+        "event": "New order on recovered app",
+        "orders": 5,
+        "postcards": 313,
+        "sheets": 41,
+        "references": [
+          "PD-101",
+          "PD-104"
+        ],
+        "reference": "PD-106"
+      },
+      {
+        "at": "2026-12-24T03:09:40.808+02:00",
+        "event": "All temporary processes stopped and local test data removed"
+      }
+    ]
+  ]
+}
