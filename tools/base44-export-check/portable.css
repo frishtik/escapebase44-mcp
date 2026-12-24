@@ -1,0 +1,12 @@
+.download { margin-top: .9rem; font-size: .91rem; color: var(--muted); }
+#history { margin-top: .25rem; }
+#history summary { color: var(--burnt); }
+#history p:first-of-type { margin-top: 0; }
+#history + a { margin-top: 0; font-size: .94rem; }
+#history[open] + a { margin-top: 1.1rem; }
+aside { background: #ffecd9; border-radius: 15px; padding: clamp(1rem, 3vw, 1.65rem); }
+#result:not([hidden]) + aside { margin-top: 1.65rem; }
+aside h2 { font-size: clamp(1.35rem, 3.6vw, 1.75rem); }
+aside p { margin: .65rem 0 1rem; max-width: 73ch; text-wrap: pretty; }
+aside a { font-weight: 720; }
+@media print { .download, aside { display: none !important; } }

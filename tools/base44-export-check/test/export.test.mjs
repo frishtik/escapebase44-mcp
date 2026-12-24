@@ -2,7 +2,22 @@ import assert from "node:assert/strict";
 import {test} from "node:test";
 import { readFile } from "node:fs/promises";
 import { BlobWriter, ZipWriter, Uint8ArrayReader } from "@zip.js/zip.js/lib/zip-core-native.js";
-import { inspect, InputError } from "../src/read.js";
+import { selection, InputError } from "../src/selection.js";
+import { inspect as inspectBytes } from "../src/read.js";
+
+const inspect = async inputs => inspectBytes(await selection(inputs));
+
+test("check all sizes before reading or transferring anything", async () => {
+  let reads = 0;
+  const ok = {size:1, async arrayBuffer() { reads++; return new ArrayBuffer(1); }};
+  for (const key of ["before", "after", "sample"]) {
+    await assert.rejects(selection({before:ok, after:ok, [key]:{size:33554433}}), InputError);
+  }
+  assert.equal(reads, 0);
+  const files = await selection({before:ok, after:ok, sample:ok});
+  assert.equal(reads, 3);
+  for (const file of [files.before,files.after,files.sample]) assert.ok(file instanceof ArrayBuffer);
+});
 
 const enc = new TextEncoder();
 const catalog = {"package.json": "{}", "src/title.txt": "Print Shop", "src/empty": ""};

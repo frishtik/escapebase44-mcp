@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 const manifest = JSON.parse(await readFile("src/manifest.json", "utf8"));
 assert.equal(manifest.version, JSON.parse(await readFile("package.json", "utf8")).version);
 await mkdir("dist", {recursive:true});
-for (const file of ["index.html", "style.css", "mark.png", "folder.svg", "receipt.svg", "page.js", "launch.js", "manifest.json"]) {
+for (const file of ["index.html", "style.css", "mark.png", "folder.svg", "receipt.svg", "launch.js", "manifest.json"]) {
   await copyFile("src/" + file, "dist/" + file);
 }
 const notices = ["LICENSE", "node_modules/@jsr/escapebase44__base44-code-export/LICENSE", "node_modules/@zip.js/zip.js/LICENSE"];
@@ -31,10 +31,11 @@ const noPlugins = {
 };
 await build({
   plugins: [noPlugins],
-  entryPoints:["src/worker.js"], outfile:"dist/worker.js", platform:"browser",
+  entryPoints:["src/worker.js","src/page.js"], outdir:"dist", platform:"browser",
   bundle:true, format:"iife", target:"firefox140", minify:false, legalComments:"inline",
 });
 
 const worker = await readFile("dist/worker.js", "utf8");
 assert.ok(worker.includes("External ZIP codecs are disabled"));
-assert.doesNotMatch(worker, /\b(?:import|eval|fetch)\s*\(|new\s+Function\s*\(/);
+const page = await readFile("dist/page.js", "utf8");
+assert.doesNotMatch(page + worker, /\b(?:import|eval|fetch)\s*\(|new\s+Function\s*\(/);

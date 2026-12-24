@@ -1,4 +1,5 @@
-import { inspect, InputError } from "./read.js";
+import { InputError } from "./selection.js";
+import { inspect } from "./read.js";
 
 self.onmessage = async event => {
   try {

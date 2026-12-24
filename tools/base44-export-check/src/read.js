@@ -1,17 +1,11 @@
-import { BlobReader, ZipReader } from "@zip.js/zip.js/lib/zip-core-native.js";
+import { Uint8ArrayReader, ZipReader } from "@zip.js/zip.js/lib/zip-core-native.js";
+import { check, InputError } from "./selection.js";
 import { compareExports, findInExports } from "@jsr/escapebase44__base44-code-export";
 
 // Bound both the work and the memory of the dedicated worker. It never extracts to disk.
 const MB = 1024 * 1024;
-const MAX_ZIP = 32 * MB;
 const MAX_EXPANDED = 96 * MB;
 const MAX_ENTRIES = 5000;
-
-export class InputError extends Error {}
-
-function check(ok, message) {
-  if (!ok) throw new InputError(message);
-}
 
 async function readBytes(entry) {
   const bytes = new Uint8Array(entry.uncompressedSize);
@@ -28,9 +22,7 @@ async function readBytes(entry) {
 }
 
 async function unpack(file) {
-  check(file.size > 0, "The ZIP is empty.");
-  check(file.size <= MAX_ZIP, "Choose a ZIP up to 32 MiB.");
-  const archive = new ZipReader(new BlobReader(file), {
+  const archive = new ZipReader(new Uint8ArrayReader(new Uint8Array(file)), {
     strictness: "strict",
     filenameValidation: "strict",
     useWebWorkers: false,
@@ -85,7 +77,6 @@ async function project(file, position) {
 }
 
 export async function inspect({before, after, label, sample}) {
-  check(before, "Choose a project ZIP first.");
   const first = await project(before, "First");
   const second = after ? await project(after, "Second") : null;
   const tables = files => [...files.keys()].filter(name => /^base44\/entities\/[^/]+\.jsonc?$/i.test(name));
@@ -99,12 +90,10 @@ export async function inspect({before, after, label, sample}) {
     report.diff = {summary, added, changed, removed};
   }
   if (label) {
-    check(label.trim() && label.length <= 200, "Use a test label of up to 200 characters.");
     report.label = findInExports(first, second ?? new Map(), {label});
   }
   if (sample) {
-    check(sample.size > 0 && sample.size <= MAX_ZIP, "Choose a nonempty sample file up to 32 MiB.");
-    report.sample = findInExports(first, second ?? new Map(), {file: new Uint8Array(await sample.arrayBuffer())});
+    report.sample = findInExports(first, second ?? new Map(), {file: new Uint8Array(sample)});
   }
   return report;
 }

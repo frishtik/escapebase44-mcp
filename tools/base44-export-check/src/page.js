@@ -1,4 +1,4 @@
-"use strict";
+import { InputError, selection } from "./selection.js";
 
 const form = document.querySelector("form");
 const byId = id => document.getElementById(id);
@@ -128,7 +128,7 @@ form.addEventListener("reset", () => {
   document.querySelector(".options").open = false;
   setTimeout(() => { resetResult(); byId("before").focus(); }, 0);
 });
-form.addEventListener("submit", event => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
   resetResult();
   if (!firstFile("before")) {
@@ -149,8 +149,14 @@ form.addEventListener("submit", event => {
   worker.onerror = () => {
     if (worker === current) warn("We couldn’t finish reading the files. Close this tab and try again.");
   };
-  worker.postMessage({before: firstFile("before"), after: firstFile("after"),
-    label: byId("label").value, sample: firstFile("sample")});
+  try {
+    const inputs = await selection({before:firstFile("before"), after:firstFile("after"),
+      label:byId("label").value, sample:firstFile("sample")});
+    if (worker === current)
+      worker.postMessage(inputs, [inputs.before, inputs.after, inputs.sample].filter(Boolean));
+  } catch (error) {
+    if (worker === current) warn(error instanceof InputError ? error.message : "Choose the files again so we can read them.");
+  }
 });
 byId("reset").addEventListener("click", () => form.reset());
 byId("print").addEventListener("click", () => window.print());

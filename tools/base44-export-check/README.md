@@ -32,9 +32,9 @@ npm test
 
 The Firefox desktop add-on contains the files **inside** `dist`. The minimum version is Firefox 142. No keys or services are required for the build. npm installs zip.js, two fonts, esbuild and [the comparison functions](https://jsr.io/@escapebase44/base44-code-export@1.0.0) from public registries. Every version is locked. The installed package makes no use of npm or JSR.
 
-The manifest and toolbar action are in `src/manifest.json` and `src/launch.js`. The page uses `src/page.js`. The only bundle is the dedicated comparison worker. Its sources are `src/worker.js` and `src/read.js`. The build uses the native edition of zip.js and explicitly disables its optional external codec loader. The extension supports no external codecs. The build checks that the replacement happened and that no dynamic imports remain. The package contains the code and font licenses in NOTICE.txt.
+The manifest and toolbar action are in `src/manifest.json` and `src/launch.js`. The page uses `src/page.js`. `src/selection.js` reads your chosen files after checking their sizes. The dedicated comparison worker in `src/worker.js` and `src/read.js` receives just the bytes. The build bundles the page and the worker separately. The build uses the native edition of zip.js and explicitly disables its optional external codec loader. The extension supports no external codecs. The build checks that the replacement happened and that no dynamic imports remain. The package contains the code and font licenses in NOTICE.txt.
 
-`npm test` checks the comparison, sample matches, invalid inputs and permissions. To generate a few small fictional ZIPs for interactive tests, run `python3 test/examples.py` in a fresh copy of this directory. Use Python 3.10 or later. The example folder contains no real app code or customer data.
+`npm test` checks that the file size limits work before the read, then checks the comparison, sample matches, invalid inputs and permissions. To generate a few small fictional ZIPs for interactive tests, run `python3 test/examples.py` in a fresh copy of this directory. Use Python 3.10 or later. The example folder contains no real app code or customer data.
 
 1. Compare `before.zip` with `after.zip`. All three files match.
 2. Compare `before.zip` with `changed.zip`. One file changed, one disappeared and one was added.
