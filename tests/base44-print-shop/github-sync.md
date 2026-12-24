@@ -47,3 +47,4 @@ At six points we compared the extracted Base44 ZIP with the corresponding GitHub
 - [SHA-256 checksums for every file in the four revisions](./sync-files.csv). Compare the last three columns for `src/lib/server-fns.js` and `base44/entities/PrintOrder.jsonc`.
 - [Check the published measurements locally](./check-sync.mjs) with `node check-sync.mjs` in this directory. The check uses just the CSV and JSON. The source files stay private.
 - [Compare two code ZIPs on your own computer](./compare-exports.md#did-a-test-booking-change-the-zip). No upload required.
+- [Check a Base44 ZIP in Firefox](../../tools/base44-export-check/README.md). Look for an order number or an exact copy of a file, even if it was renamed.

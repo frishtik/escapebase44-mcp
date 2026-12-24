@@ -3,5 +3,6 @@ Dockerfile
 glama.json
 server.json
 skills
+tools
 .gitignore
 *.mcpb

@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Base44 Export Check by EscapeBase44",
+  "version": "1.0.0",
+  "description": "Compare Base44 and GitHub ZIPs, see which files changed and look for a test record or an exact copy of an upload. Runs locally.",
+  "icons": {
+    "128": "mark.png"
+  },
+  "action": {
+    "default_icon": "mark.png",
+    "default_title": "Check a Base44 export"
+  },
+  "background": {
+    "scripts": [
+      "launch.js"
+    ]
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "base44-export-check@escapebase44.com",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": [
+          "none"
+        ]
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; object-src 'none'; worker-src 'self'; img-src 'self'; font-src 'self'; style-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

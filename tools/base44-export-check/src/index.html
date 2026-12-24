@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check your Base44 code export · EscapeBase44</title>
+  <link rel="icon" href="mark.png">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wordmark"><img width="30" height="30" src="mark.png" alt="">Escape<span>Base44</span></div>
+    <span class="local"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 15v2"/></svg>On this device only</span>
+  </header>
+  <main>
+    <h1>Base44 export check</h1>
+    <form autocomplete="off" novalidate>
+      <p class="lead">Open a Base44 or GitHub ZIP. Add a second to see exactly what changed.</p>
+      <div class="picks">
+        <label class="pick">
+          <input type="file" id="before" accept=".zip" aria-label="Choose first ZIP">
+          <img width="29" height="25" alt="" src="folder.svg">
+          <span><small>First ZIP</small><bdi>Choose a ZIP</bdi></span>
+        </label>
+        <svg class="arrow icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h19m-8-8 8 8-8 8"/></svg>
+        <div class="optional-pick">
+          <label class="pick">
+          <input type="file" id="after" accept=".zip" aria-label="Choose second ZIP">
+          <img width="29" height="25" alt="" src="folder.svg">
+          <span><small>Second ZIP · optional</small><bdi>Compare with…</bdi></span>
+          </label>
+          <button hidden class="remove" type="button" data-remove="after" aria-label="Remove second ZIP">×</button>
+        </div>
+      </div>
+      <details class="options">
+        <summary>Look for a test record or file</summary>
+        <p>Try a made-up order number or the original file you attached to it. You can use either or both.</p>
+        <div class="extras">
+          <label>Exact text<input id="label" type="text" placeholder="e.g. PD-715" spellcheck="false" autocomplete="off" maxlength="200"></label>
+          <div class="optional-pick">
+            <label>Original file<input id="sample" type="file"></label>
+            <button hidden class="remove" type="button" data-remove="sample" aria-label="Remove original file">×</button>
+          </div>
+        </div>
+      </details>
+      <div class="actions">
+        <button class="primary" id="check" type="submit">Check export</button>
+        <button type="reset" id="clear" class="quiet" hidden>Clear</button>
+        <span role="status" id="status"></span>
+      </div>
+      <p id="issue" role="alert" hidden></p>
+    </form>
+    <section id="example" class="story">
+      <div>
+        <h2>Did the order make it into the ZIP?</h2>
+        <p>Our test shop took an order for 115 postcards. We exported the code again. <strong>All 114 files matched the empty shop.</strong> The order was still in Base44’s database.</p>
+        <a href="https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/github-sync.md" target="_blank" rel="noreferrer">See our print shop test on GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <img width="178" height="144" src="receipt.svg" alt="">
+    </section>
+    <section id="result" hidden>
+      <div class="story">
+        <div>
+          <h2 id="headline" tabindex="-1"></h2>
+          <p id="conclusion"></p>
+        </div>
+        <img width="160" height="128" src="receipt.svg" alt="">
+      </div>
+      <table>
+        <caption class="sr">File and text matches</caption>
+        <thead><tr><th scope="col">Files</th><th scope="col">First ZIP</th><th scope="col">Second ZIP</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="fine" id="scope"></p>
+      <div id="paths"></div>
+      <p class="takeaway">Your code can still depend on Base44 for logins, records and uploads. To check whether an app can run on its own, find out where it saves the next order. <a href="https://github.com/frishtik/escapebase44-mcp/blob/master/tests/base44-print-shop/README.md#we-deleted-the-original-base44-app" target="_blank" rel="noreferrer">See where our test shop saved it <span aria-hidden="true">↗</span></a></p>
+      <div class="actions">
+        <button type="button" class="primary" id="print">Print summary</button>
+        <button type="button" class="quiet" id="reset">Check other ZIPs</button>
+      </div>
+      <p class="fine" id="print-info">The summary leaves out file names, paths and your search text.</p>
+    </section>
+  </main>
+  <footer>
+    <span>Nothing you select leaves this device.</span>
+    <span>Up to 32 MiB per ZIP, 96 MiB unpacked and 5,000 entries.</span>
+  </footer>
+</body>
+</html>
